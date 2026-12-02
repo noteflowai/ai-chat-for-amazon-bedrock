@@ -1164,6 +1164,13 @@ check_drafts( ! is_wp_error( $aicfab_read_today ) && 1 === $aicfab_read_today['p
 AI_Chat_Bedrock_WeChat_Drafts::run();
 $aicfab_read_after = $drafts->ability_get_pick( array() );
 check_drafts( 'accepted' === $aicfab_read_after['draft']['status'] && array( 1 ) === $aicfab_read_after['draft']['post_ids'] && ! isset( $aicfab_read_after['draft']['attempt'], $aicfab_read_after['draft']['payload'] ), 'After the run the reader sees the day\'s accepted draft without the writer\'s attempt or frozen payload.' );
+// A run that makes no draft leaves a code, which a reader sees without contacting WeChat.
+drafts_fresh_day( $long );
+delete_option( AI_Chat_Bedrock_WeChat_Drafts::STATUS_OPTION );
+$aicfab_none_before = $drafts->ability_get_pick( array() );
+AI_Chat_Bedrock_WeChat_Drafts::run();
+$aicfab_none_run = $drafts->ability_get_pick( array() );
+check_drafts( null === $aicfab_none_before['last_run'] && 'nothing' === $aicfab_none_run['last_run']['result'] && 'no_pick' === $aicfab_none_run['last_run']['code'] && 'schedule' === $aicfab_none_run['last_run']['source'] && null === $aicfab_none_run['draft'] && array() === AI_Chat_Bedrock_WeChat_Drafts::daily_drafts(), 'A run with no pick leaves the code no_pick for the reader and writes nothing to the day\'s ledger.' );
 check_drafts( false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_pick' ) ), 'picked' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_settle' ) ), 'Reconcile' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_daily_lost' ) ), 'nothing was written' ), 'The screen explains the new outcomes.' );
 
 // Wiring.

@@ -673,20 +673,37 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 * @return int[]
 	 */
 	public static function daily_candidates( $options = null ) {
+		$found = self::daily_candidate_state( $options );
+		return $found['ids'];
+	}
+
+	/**
+	 * The day's candidates and, when there are none, the first reason why.
+	 *
+	 * @param array|null $options Settings.
+	 * @return array ids (post IDs), reason ('' when there is a candidate).
+	 */
+	private static function daily_candidate_state( $options = null ) {
 		$options = self::options( $options );
 		$pick    = self::pick_for( AI_Chat_Bedrock_WeChat::app_id( $options ), self::today() );
 		if ( ! $pick || empty( $pick['post_id'] ) ) {
-			return array();
+			return array( 'ids' => array(), 'reason' => 'no_pick' );
 		}
 		$post = get_post( (int) $pick['post_id'] );
-		if ( ! $post instanceof WP_Post || self::sent( $post->ID ) || '' !== self::shortfall( $post, $options ) ) {
-			return array();
+		if ( ! $post instanceof WP_Post ) {
+			return array( 'ids' => array(), 'reason' => 'pick_post_missing' );
+		}
+		if ( self::sent( $post->ID ) ) {
+			return array( 'ids' => array(), 'reason' => 'already_sent' );
+		}
+		if ( '' !== self::shortfall( $post, $options ) ) {
+			return array( 'ids' => array(), 'reason' => 'shortfall' );
 		}
 		$snapshot = self::review_snapshot( $post, $options );
 		if ( is_wp_error( $snapshot ) || ! isset( $pick['review_digest'] ) || ! hash_equals( (string) $pick['review_digest'], $snapshot['digest'] ) ) {
-			return array();
+			return array( 'ids' => array(), 'reason' => 'review_mismatch' );
 		}
-		return array( (int) $post->ID );
+		return array( 'ids' => array( (int) $post->ID ), 'reason' => '' );
 	}
 
 	/**
@@ -2018,6 +2035,8 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	public static function run() {
 		$options = self::options( null );
 		if ( ! self::enabled( $options ) || 'off' === self::schedule( $options ) ) {
+			// Recorded so a reader can tell "did not run" from "ran with nothing to do".
+			self::note( array( 'nothing' => true ), 'schedule', array(), self::enabled( $options ) ? 'schedule_off' : 'disabled' );
 			return;
 		}
 		// One run at a time: WP-Cron can start a second while the first is uploading, which
@@ -2025,6 +2044,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		// over once it has expired.
 		$lock = AI_Chat_Bedrock_Security::acquire_lock( self::LOCK_OPTION, self::LOCK_TTL );
 		if ( '' === $lock ) {
+			self::note( array( 'nothing' => true ), 'schedule', array(), 'locked' );
 			return;
 		}
 		try {
@@ -2048,11 +2068,12 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			self::tell_held( $options );
 		}
 		// The day's one curated article: the post picked for today, or nothing.
-		$ids = self::daily_candidates( $options );
+		$found = self::daily_candidate_state( $options );
+		$ids   = $found['ids'];
 		if ( ! $ids ) {
 			// A refresh that could not ask WeChat has noted why; that stays on the settings screen.
 			if ( 0 === $refreshed ) {
-				self::note( array( 'nothing' => true ), 'schedule' );
+				self::note( array( 'nothing' => true ), 'schedule', array(), $found['reason'] );
 			}
 			return;
 		}
@@ -2743,11 +2764,28 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			// The record for readers: no attempt id or frozen payload, which are the writer's.
 			$draft = array_intersect_key( $draft, array_flip( array( 'status', 'post_ids', 'source', 'at', 'media_id', 'code', 'answered_at', 'reconciled_at' ) ) );
 		}
+		// The last scheduled or manual run, as the settings screen has it: when, by whom, and
+		// what it did. Codes and numbers only; a read-only fact that changes nothing.
+		$status   = get_option( self::STATUS_OPTION, array() );
+		$last_run = null;
+		if ( is_array( $status ) && ! empty( $status['time'] ) ) {
+			$last_run = array(
+				'time'   => (int) $status['time'],
+				'source' => isset( $status['source'] ) ? (string) $status['source'] : '',
+				'result' => ! empty( $status['error'] ) ? 'error' : ( ! empty( $status['nothing'] ) ? 'nothing' : 'draft' ),
+			);
+			if ( ! empty( $status['error'] ) ) {
+				$last_run['code'] = (string) $status['error'];
+			} elseif ( ! empty( $status['reason'] ) ) {
+				$last_run['code'] = (string) $status['reason'];
+			}
+		}
 		return array(
-			'account' => $account_id,
-			'date'    => $date,
-			'pick'    => self::pick_for( $account_id, $date ),
-			'draft'   => $draft,
+			'account'  => $account_id,
+			'date'     => $date,
+			'pick'     => self::pick_for( $account_id, $date ),
+			'draft'    => $draft,
+			'last_run' => $last_run,
 		);
 	}
 
@@ -2990,14 +3028,18 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 * @param array|WP_Error $result  Result.
 	 * @param string         $source  manual, agent or schedule.
 	 * @param array          $skipped Posts skipped, with the reason.
+	 * @param string         $reason  Why a run did nothing: a short code, no content.
 	 * @return array|WP_Error The result.
 	 */
-	private static function note( $result, $source, $skipped = array() ) {
+	private static function note( $result, $source, $skipped = array(), $reason = '' ) {
 		$status = array(
 			'time'    => time(),
 			'source'  => $source,
 			'skipped' => count( $skipped ),
 		);
+		if ( '' !== $reason ) {
+			$status['reason'] = $reason;
+		}
 		if ( is_wp_error( $result ) ) {
 			$status['error'] = (string) $result->get_error_code();
 			$status['ip']    = AI_Chat_Bedrock_WeChat_API::refused_ip( $result );
