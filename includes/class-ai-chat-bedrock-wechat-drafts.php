@@ -687,23 +687,41 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		$options = self::options( $options );
 		$pick    = self::pick_for( AI_Chat_Bedrock_WeChat::app_id( $options ), self::today() );
 		if ( ! $pick || empty( $pick['post_id'] ) ) {
-			return array( 'ids' => array(), 'reason' => 'no_pick' );
+			return array(
+				'ids'    => array(),
+				'reason' => 'no_pick',
+			);
 		}
 		$post = get_post( (int) $pick['post_id'] );
 		if ( ! $post instanceof WP_Post ) {
-			return array( 'ids' => array(), 'reason' => 'pick_post_missing' );
+			return array(
+				'ids'    => array(),
+				'reason' => 'pick_post_missing',
+			);
 		}
 		if ( self::sent( $post->ID ) ) {
-			return array( 'ids' => array(), 'reason' => 'already_sent' );
+			return array(
+				'ids'    => array(),
+				'reason' => 'already_sent',
+			);
 		}
 		if ( '' !== self::shortfall( $post, $options ) ) {
-			return array( 'ids' => array(), 'reason' => 'shortfall' );
+			return array(
+				'ids'    => array(),
+				'reason' => 'shortfall',
+			);
 		}
 		$snapshot = self::review_snapshot( $post, $options );
 		if ( is_wp_error( $snapshot ) || ! isset( $pick['review_digest'] ) || ! hash_equals( (string) $pick['review_digest'], $snapshot['digest'] ) ) {
-			return array( 'ids' => array(), 'reason' => 'review_mismatch' );
+			return array(
+				'ids'    => array(),
+				'reason' => 'review_mismatch',
+			);
 		}
-		return array( 'ids' => array( (int) $post->ID ), 'reason' => '' );
+		return array(
+			'ids'    => array( (int) $post->ID ),
+			'reason' => '',
+		);
 	}
 
 	/**
