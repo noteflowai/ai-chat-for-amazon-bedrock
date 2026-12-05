@@ -673,20 +673,67 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 * @return int[]
 	 */
 	public static function daily_candidates( $options = null ) {
+		$found = self::daily_candidate_state( $options );
+		return $found['ids'];
+	}
+
+	/**
+	 * The day's candidates and, when there are none, the first reason why.
+	 *
+	 * @param array|null $options Settings.
+	 * @return array ids (post IDs), reason ('' when there is a candidate): no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest or review_changed.
+	 */
+	private static function daily_candidate_state( $options = null ) {
 		$options = self::options( $options );
 		$pick    = self::pick_for( AI_Chat_Bedrock_WeChat::app_id( $options ), self::today() );
 		if ( ! $pick || empty( $pick['post_id'] ) ) {
-			return array();
+			return array(
+				'ids'    => array(),
+				'reason' => 'no_pick',
+			);
 		}
 		$post = get_post( (int) $pick['post_id'] );
-		if ( ! $post instanceof WP_Post || self::sent( $post->ID ) || '' !== self::shortfall( $post, $options ) ) {
-			return array();
+		if ( ! $post instanceof WP_Post ) {
+			return array(
+				'ids'    => array(),
+				'reason' => 'pick_post_missing',
+			);
+		}
+		if ( self::sent( $post->ID ) ) {
+			return array(
+				'ids'    => array(),
+				'reason' => 'already_sent',
+			);
+		}
+		if ( '' !== self::shortfall( $post, $options ) ) {
+			return array(
+				'ids'    => array(),
+				'reason' => 'shortfall',
+			);
 		}
 		$snapshot = self::review_snapshot( $post, $options );
-		if ( is_wp_error( $snapshot ) || ! isset( $pick['review_digest'] ) || ! hash_equals( (string) $pick['review_digest'], $snapshot['digest'] ) ) {
-			return array();
+		if ( is_wp_error( $snapshot ) ) {
+			return array(
+				'ids'    => array(),
+				'reason' => 'review_error',
+			);
 		}
-		return array( (int) $post->ID );
+		if ( ! isset( $pick['review_digest'] ) ) {
+			return array(
+				'ids'    => array(),
+				'reason' => 'no_review_digest',
+			);
+		}
+		if ( ! hash_equals( (string) $pick['review_digest'], $snapshot['digest'] ) ) {
+			return array(
+				'ids'    => array(),
+				'reason' => 'review_changed',
+			);
+		}
+		return array(
+			'ids'    => array( (int) $post->ID ),
+			'reason' => '',
+		);
 	}
 
 	/**
@@ -2018,6 +2065,16 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	public static function run() {
 		$options = self::options( null );
 		if ( ! self::enabled( $options ) || 'off' === self::schedule( $options ) ) {
+			// Recorded so a reader can tell "did not run" from "ran with nothing to do", without
+			// erasing the last real result.
+			if ( empty( $options['wechat_drafts_enabled'] ) ) {
+				$why = 'disabled';
+			} elseif ( ! self::enabled( $options ) ) {
+				$why = 'no_credentials';
+			} else {
+				$why = 'schedule_off';
+			}
+			self::note_skip( 'schedule', $why );
 			return;
 		}
 		// One run at a time: WP-Cron can start a second while the first is uploading, which
@@ -2025,6 +2082,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		// over once it has expired.
 		$lock = AI_Chat_Bedrock_Security::acquire_lock( self::LOCK_OPTION, self::LOCK_TTL );
 		if ( '' === $lock ) {
+			self::note_skip( 'schedule', 'locked' );
 			return;
 		}
 		try {
@@ -2048,11 +2106,15 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			self::tell_held( $options );
 		}
 		// The day's one curated article: the post picked for today, or nothing.
-		$ids = self::daily_candidates( $options );
+		$found = self::daily_candidate_state( $options );
+		$ids   = $found['ids'];
 		if ( ! $ids ) {
 			// A refresh that could not ask WeChat has noted why; that stays on the settings screen.
 			if ( 0 === $refreshed ) {
-				self::note( array( 'nothing' => true ), 'schedule' );
+				self::note( array( 'nothing' => true ), 'schedule', array(), $found['reason'] );
+			} else {
+				// A refresh has written its own result; keep it and add the day's reason beside it.
+				self::note_skip( 'schedule', $found['reason'] );
 			}
 			return;
 		}
@@ -2404,7 +2466,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			'ai-chat-bedrock/get-wechat-pick',
 			array(
 				'label'               => __( 'Read the day\'s WeChat pick', 'ai-chat-for-amazon-bedrock' ),
-				'description'         => __( 'The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day\'s draft record, if any. Reads the ledger only; does not contact WeChat. Requires permission to publish posts.', 'ai-chat-for-amazon-bedrock' ),
+				'description'         => __( 'The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day\'s draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), and later_skip when a later run did not go on. Requires permission to publish posts.', 'ai-chat-for-amazon-bedrock' ),
 				'input_schema'        => self::pick_read_schema(),
 				'output_schema'       => array( 'type' => 'object' ),
 				'execute_callback'    => array( $this, 'ability_get_pick' ),
@@ -2743,11 +2805,36 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			// The record for readers: no attempt id or frozen payload, which are the writer's.
 			$draft = array_intersect_key( $draft, array_flip( array( 'status', 'post_ids', 'source', 'at', 'media_id', 'code', 'answered_at', 'reconciled_at' ) ) );
 		}
+		// The last scheduled or manual run, as the settings screen has it: when, by whom, and
+		// what it did. Codes and numbers only; a read-only fact that changes nothing.
+		$status   = get_option( self::STATUS_OPTION, array() );
+		$last_run = null;
+		if ( is_array( $status ) && ! empty( $status['time'] ) ) {
+			$last_run = array(
+				'time'   => (int) $status['time'],
+				'source' => isset( $status['source'] ) ? (string) $status['source'] : '',
+				'result' => ! empty( $status['error'] ) ? 'error' : ( ! empty( $status['nothing'] ) ? 'nothing' : 'draft' ),
+			);
+			if ( ! empty( $status['error'] ) ) {
+				$last_run['code'] = (string) $status['error'];
+			} elseif ( ! empty( $status['reason'] ) ) {
+				$last_run['code'] = (string) $status['reason'];
+			}
+			// A later run that did not go on, kept beside the result it did not replace.
+			if ( ! empty( $status['skip']['time'] ) && ! empty( $status['skip']['reason'] ) ) {
+				$last_run['later_skip'] = array(
+					'time'   => (int) $status['skip']['time'],
+					'source' => isset( $status['skip']['source'] ) ? (string) $status['skip']['source'] : '',
+					'code'   => (string) $status['skip']['reason'],
+				);
+			}
+		}
 		return array(
-			'account' => $account_id,
-			'date'    => $date,
-			'pick'    => self::pick_for( $account_id, $date ),
-			'draft'   => $draft,
+			'account'  => $account_id,
+			'date'     => $date,
+			'pick'     => self::pick_for( $account_id, $date ),
+			'draft'    => $draft,
+			'last_run' => $last_run,
 		);
 	}
 
@@ -2990,14 +3077,18 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 * @param array|WP_Error $result  Result.
 	 * @param string         $source  manual, agent or schedule.
 	 * @param array          $skipped Posts skipped, with the reason.
+	 * @param string         $reason  Why a run did nothing: a short code, no content.
 	 * @return array|WP_Error The result.
 	 */
-	private static function note( $result, $source, $skipped = array() ) {
+	private static function note( $result, $source, $skipped = array(), $reason = '' ) {
 		$status = array(
 			'time'    => time(),
 			'source'  => $source,
 			'skipped' => count( $skipped ),
 		);
+		if ( '' !== $reason ) {
+			$status['reason'] = $reason;
+		}
 		if ( is_wp_error( $result ) ) {
 			$status['error'] = (string) $result->get_error_code();
 			$status['ip']    = AI_Chat_Bedrock_WeChat_API::refused_ip( $result );
@@ -3009,6 +3100,55 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		}
 		update_option( self::STATUS_OPTION, $status, false );
 		return $result;
+	}
+
+	/**
+	 * Remember that a run did not go on, beside the last real result and without erasing it.
+	 *
+	 * @param string $source schedule or manual.
+	 * @param string $reason Short code: disabled, no_credentials, schedule_off, locked, or a day's reason.
+	 */
+	private static function note_skip( $source, $reason ) {
+		$status = get_option( self::STATUS_OPTION, array() );
+		if ( ! is_array( $status ) || empty( $status['time'] ) ) {
+			$status = array(
+				'time'    => time(),
+				'source'  => $source,
+				'skipped' => 0,
+				'nothing' => true,
+				'reason'  => $reason,
+			);
+		} else {
+			$status['skip'] = array(
+				'time'   => time(),
+				'source' => $source,
+				'reason' => $reason,
+			);
+		}
+		update_option( self::STATUS_OPTION, $status, false );
+	}
+
+	/**
+	 * Why a run made no draft, in words.
+	 *
+	 * @param string $code Reason code.
+	 * @return string
+	 */
+	public static function skip_text( $code ) {
+		$known = array(
+			'disabled'          => __( 'drafts are switched off.', 'ai-chat-for-amazon-bedrock' ),
+			'no_credentials'    => __( 'the AppID or AppSecret is missing or cannot be read.', 'ai-chat-for-amazon-bedrock' ),
+			'schedule_off'      => __( 'the schedule is off.', 'ai-chat-for-amazon-bedrock' ),
+			'locked'            => __( 'another run was already in progress.', 'ai-chat-for-amazon-bedrock' ),
+			'no_pick'           => __( 'no post is picked for today.', 'ai-chat-for-amazon-bedrock' ),
+			'pick_post_missing' => __( 'the picked post no longer exists.', 'ai-chat-for-amazon-bedrock' ),
+			'already_sent'      => __( 'the picked post was already sent.', 'ai-chat-for-amazon-bedrock' ),
+			'shortfall'         => __( 'the picked post no longer qualifies for an article.', 'ai-chat-for-amazon-bedrock' ),
+			'review_error'      => __( 'the picked post\'s review could not be read.', 'ai-chat-for-amazon-bedrock' ),
+			'no_review_digest'  => __( 'the pick has no review to match.', 'ai-chat-for-amazon-bedrock' ),
+			'review_changed'    => __( 'the post changed after it was picked; pick the current version again.', 'ai-chat-for-amazon-bedrock' ),
+		);
+		return isset( $known[ $code ] ) ? $known[ $code ] : (string) $code;
 	}
 
 	/**
@@ -3066,14 +3206,24 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		if ( ! empty( $status['error'] ) ) {
 			$error = new WP_Error( $status['error'], ! empty( $status['ip'] ) ? 'invalid ip ' . $status['ip'] : '' );
 			/* translators: 1: how long ago, 2: what went wrong. */
-			return sprintf( __( 'Last draft %1$s ago failed: %2$s', 'ai-chat-for-amazon-bedrock' ), $ago, self::describe( $error ) );
+			$text = sprintf( __( 'Last draft %1$s ago failed: %2$s', 'ai-chat-for-amazon-bedrock' ), $ago, self::describe( $error ) );
+		} elseif ( ! empty( $status['nothing'] ) ) {
+			if ( ! empty( $status['reason'] ) ) {
+				/* translators: 1: how long ago, 2: why no draft was made. */
+				$text = sprintf( __( 'Last scheduled run %1$s ago made no draft: %2$s', 'ai-chat-for-amazon-bedrock' ), $ago, self::skip_text( (string) $status['reason'] ) );
+			} else {
+				/* translators: %s: how long ago. */
+				$text = sprintf( __( 'Last scheduled run %s ago: no new featured post to send.', 'ai-chat-for-amazon-bedrock' ), $ago );
+			}
+		} else {
+			/* translators: 1: how long ago, 2: number of articles. */
+			$text = sprintf( _n( 'Last draft %1$s ago: %2$s article is in the WeChat draft box.', 'Last draft %1$s ago: %2$s articles are in the WeChat draft box.', (int) $status['posts'], 'ai-chat-for-amazon-bedrock' ), $ago, number_format_i18n( (int) $status['posts'] ) );
 		}
-		if ( ! empty( $status['nothing'] ) ) {
-			/* translators: %s: how long ago. */
-			return sprintf( __( 'Last scheduled run %s ago: no new featured post to send.', 'ai-chat-for-amazon-bedrock' ), $ago );
+		if ( ! empty( $status['skip']['time'] ) && ! empty( $status['skip']['reason'] ) ) {
+			/* translators: 1: how long ago, 2: why the run did not go on. */
+			$text .= ' ' . sprintf( __( 'A later run %1$s ago made no draft: %2$s', 'ai-chat-for-amazon-bedrock' ), human_time_diff( (int) $status['skip']['time'], time() ), self::skip_text( (string) $status['skip']['reason'] ) );
 		}
-		/* translators: 1: how long ago, 2: number of articles. */
-		return sprintf( _n( 'Last draft %1$s ago: %2$s article is in the WeChat draft box.', 'Last draft %1$s ago: %2$s articles are in the WeChat draft box.', (int) $status['posts'], 'ai-chat-for-amazon-bedrock' ), $ago, number_format_i18n( (int) $status['posts'] ) );
+		return $text;
 	}
 
 	private static function account( $options ) {
