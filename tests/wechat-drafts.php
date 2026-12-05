@@ -1222,7 +1222,9 @@ drafts_fresh_day( $long );
 drafts_pick( 1 );
 AI_Chat_Bedrock_WeChat_Drafts::run();
 $aicfab_note = new ReflectionMethod( 'AI_Chat_Bedrock_WeChat_Drafts', 'note_skip' );
-$aicfab_note->setAccessible( true );
+if ( PHP_VERSION_ID < 80100 ) {
+	$aicfab_note->setAccessible( true ); // Needed before PHP 8.1; deprecated since 8.5.
+}
 $aicfab_note->invoke( null, 'schedule', 'no_pick' );
 $aicfab_beside = drafts_last_run( $drafts );
 check_drafts( 'draft' === $aicfab_beside['result'] && 'no_pick' === $aicfab_beside['later_skip']['code'], 'A draft result is kept and the day\'s reason is recorded beside it.' );
