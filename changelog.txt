@@ -3,6 +3,15 @@ Full changelog. The readme lists the latest releases only.
 
 == Changelog ==
 
+= 1.74.2 =
+* The WeChat draft read `get-wechat-pick` also returns `last_run`: when and how the last scheduled run ended, with a code for why it made no draft (drafts off, no credentials, schedule off, another run in progress, no pick, or a pick that no longer qualifies). A run that does not go on is recorded beside the last result and never replaces it.
+
+= 1.74.1 =
+* `wp ai-chat-bedrock usage` says, after Total, how many chat requests had incomplete Bedrock token counts, so token totals read as a lower bound. Requests recorded before 1.74.1 are not classified. Not in `--by-model`.
+
+= 1.74.0 =
+* `wp ai-chat-bedrock usage` counts chat requests that still failed after any fallback model, by cause, over the days asked (up to 30), on a line just before Time to first text. The line is left out when none were recorded.
+
 = 1.73.1 =
 * pick-wechat-post takes an optional date: today or tomorrow (Singapore time). The content pipeline publishes after the 09:00 run, so its pick is for the next morning; the scheduled run still drafts only the post picked for its own day.
 

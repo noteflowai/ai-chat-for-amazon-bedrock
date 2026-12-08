@@ -3,7 +3,7 @@ Contributors: glay, glayguo
 Tags: ai chatbot, ai, connector, woocommerce, mcp
 Requires at least: 6.4
 Tested up to: 7.1
-Stable tag: 1.74.1
+Stable tag: 1.74.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -439,6 +439,9 @@ what a good answer says.
 
 == Changelog ==
 
+= 1.74.2 =
+* The WeChat draft read `get-wechat-pick` also returns `last_run`: when and how the last scheduled run ended, with a code for why it made no draft (drafts off, no credentials, schedule off, another run in progress, no pick, or a pick that no longer qualifies). A run that does not go on is recorded beside the last result and never replaces it.
+
 = 1.74.1 =
 * `wp ai-chat-bedrock usage` says, after Total, how many chat requests had incomplete Bedrock token counts, so token totals read as a lower bound. Requests recorded before 1.74.1 are not classified. Not in `--by-model`.
 
@@ -469,13 +472,10 @@ what a good answer says.
 = 1.71.1 =
 * A WeChat editorial review now binds what readers get, the exact article the writer would send with its title, excerpt, cover and image bytes, and no longer the plugin's code files. An update that changes nothing a reader sees keeps the review; one that changes the output still asks for a fresh review. Reviews recorded before this version need one fresh review.
 
-= 1.71.0 =
-* llms.txt, under Settings > Agents and tools and off by default: a Markdown file at /llms.txt that tells AI tools what the site holds, listing its public posts, pages and products by type and, on a multilingual site, language. It never names a draft, members-only content, a hidden product or a page kept out of search engines, and is served only where nothing else answers the address: a real llms.txt file, a page there or a plugin answering before the page template loads goes first.
-* The site description's sensitivity policy is now the rule every part of the plugin applies to a post. Indexing, the chat, site abilities, the MCP server, WeChat drafts and replies and publishing kits ask one policy, which refuses when it cannot be checked. A site can withhold a post from one use with the ai_chat_bedrock_ontology_allows filter.
-* A product the shop does not list, such as one hidden from the catalog, is left out of the index, the chat, agents and channels, not only the site description. describe_site no longer describes pages hidden from search engines, as the MCP read tools already did.
-* WooCommerce's cart, checkout and account pages count as hidden from search engines, as WooCommerce tells search engines, so they stay out of answers, agents and llms.txt.
-
 == Upgrade Notice ==
+
+= 1.74.2 =
+The WeChat pick read shows why a scheduled run made no draft. Drafts and their timing are unchanged.
 
 = 1.74.1 =
 `wp ai-chat-bedrock usage` flags chat requests whose token counts Bedrock did not fully report. Requests recorded before this version are not classified.
