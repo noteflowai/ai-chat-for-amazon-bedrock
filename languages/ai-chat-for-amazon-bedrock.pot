@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T04:00:38+00:00\n"
+"POT-Creation-Date: 2026-12-08T05:15:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ai-chat-for-amazon-bedrock\n"
@@ -6620,363 +6620,364 @@ msgctxt "between the items of a list"
 msgid ", "
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:277
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:278
 msgid "An older draft of this post, deleted when it was sent again."
 msgstr ""
 
 #. translators: 1: today's date, 2: post ID.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:757
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:758
 #, php-format
 msgid "Today (%1$s, Singapore time): post %2$s is picked for the WeChat draft."
 msgstr ""
 
 #. translators: %s: today's date.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:760
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:761
 #, php-format
 msgid "Today (%s, Singapore time): no post is picked, so the scheduled run makes no draft."
 msgstr ""
 
 #. translators: %s: reserved, accepted, unknown, refused or nothing.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:764
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:765
 #, php-format
 msgid "Today's draft: %s."
 msgstr ""
 
 #. translators: %s: number of days.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:774
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:775
 #, php-format
 msgid "%s earlier day's draft has no known result; reconcile it in the Official Accounts Platform before new drafts are made."
 msgid_plural "%s earlier days' drafts have no known result; reconcile them in the Official Accounts Platform before new drafts are made."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:808
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:809
 msgid "Drafts for the WeChat Official Account are off, or its AppID or AppSecret is missing."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:874
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:875
 msgid "No post could be made into an article."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:967
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3018
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:968
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3029
 msgid "In the WeChat Official Account's draft box; publish it from the Official Accounts Platform."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1441
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1442
 msgid "Tap \"Read more\" for the full article on the site."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1442
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1443
 msgid "If the video does not show, tap \"Read more\" to watch it on the site."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1517
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1518
 msgid "▶ Watch this lesson's video on the site: tap \"Read more\" at the end."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1755
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1756
 msgid "(tap \"Read more\" at the end to open it)"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1945
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1950
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3174
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1946
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1951
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3200
 msgid "The post needs a featured image in JPEG or PNG for the cover."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:1957
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1958
 msgid "WeChat did not take the cover image."
 msgstr ""
 
 #. translators: %d: number of articles.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2140
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2141
 #, php-format
 msgid "%d article is ready in the WeChat draft box"
 msgid_plural "%d articles are ready in the WeChat draft box"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2141
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2142
 msgid "Check them and publish in the WeChat Official Accounts Platform: https://mp.weixin.qq.com/"
 msgstr ""
 
 #. translators: %d: number of posts.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2242
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2243
 #, php-format
 msgid "%d post changed, and its WeChat draft holds your edits"
 msgid_plural "%d posts changed, and their WeChat drafts hold your edits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2243
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2244
 msgid "These drafts were edited in WeChat, so they were not replaced. Update them in the Official Accounts Platform, or send the post again from its edit screen to replace the draft, edits included."
 msgstr ""
 
 #. translators: %s: date and time of the next run.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2330
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2331
 #, php-format
 msgid "Next scheduled run: %s."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2334
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2335
 msgid "It is overdue: WordPress's scheduler is not running. Have a system cron job request wp-cron.php every few minutes."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2345
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2346
 msgid "You cannot run this."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2393
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2394
 msgid "You cannot send this post."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2396
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2397
 msgid "The post's article in the WeChat draft box was replaced with the current version."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2396
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2397
 msgid "The post is in the WeChat draft box. Publish it from the Official Accounts Platform."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2416
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2417
 msgid "Published posts that anyone can read can be sent to the WeChat draft box."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2419
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2420
 msgid "Send to the WeChat draft box again"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2419
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2420
 msgid "Send to the WeChat draft box"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2422
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2423
 msgid "Sending it again replaces its draft with the current version, including any changes made to it in WeChat. The scheduled update leaves drafts edited in WeChat alone."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2425
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2426
 msgid "WeChat video ID"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2426
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2427
 msgid "WeChat's API takes videos of at most 10 MB and cannot place one in an article. Upload the post's video in the Official Accounts Platform, enter the ID it gets, wxv_ and digits, and save the post: each draft then shows WeChat's player where the video is."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2447
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2448
 msgid "Read the public WeChat edition"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2447
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2448
 msgid "Prepare a public WeChat edition"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2447
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2448
 msgid "Read the current WeChat review input"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2447
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2448
 msgid "Record a curated WeChat review"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2448
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2449
 msgid "Read or prepare a protected static public edition for an existing post. Requires permission to publish posts and edit the post. Does not contact WeChat or change the canonical post."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2448
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2449
 msgid "Read the public version binding or record an editorial attestation for that exact digest. Requires permission to publish posts and edit the post. Does not contact WeChat."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2468
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2469
 msgid "Read the day's WeChat pick"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2469
-msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), and later_skip when a later run did not go on. Requires permission to publish posts."
-msgstr ""
-
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2488
-msgid "Pick the day's WeChat article"
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2470
+msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts."
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:2489
+msgid "Pick the day's WeChat article"
+msgstr ""
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2490
 msgid "Choose the one post the scheduled run drafts for the WeChat Official Account today (Singapore date), with the reason. The post needs its public edition and a current curated review of the exact digest given. One post per account and day; the pick does not contact WeChat."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2508
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2509
 msgid "Reconcile a day's WeChat draft"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2509
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2510
 msgid "For a day whose draft request got no answer: say what the Official Accounts Platform shows. Accepted with the draft's media_id checks that draft against the reviewed articles and records it; not landed frees the account for a new draft. Reads a draft; never makes, updates or deletes one. Requires permission to manage options."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2531
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2532
 msgid "Send posts to the WeChat draft box"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2532
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2533
 msgid "Make one draft in the WeChat Official Account from up to eight published posts with current curated reviews, in order, and note it in their publishing records. Nothing is published: the owner publishes the draft in the Official Accounts Platform."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2586
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2587
 #: includes/class-ai-chat-bedrock-wp-mcp-server.php:651
 msgid "This account cannot send those posts."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3139
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3165
 msgid "drafts are switched off."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3140
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3166
 msgid "the AppID or AppSecret is missing or cannot be read."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3141
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3167
 msgid "the schedule is off."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3142
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3168
 msgid "another run was already in progress."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3143
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3169
 msgid "no post is picked for today."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3144
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3170
 msgid "the picked post no longer exists."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3145
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3171
 msgid "the picked post was already sent."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3146
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3172
 msgid "the picked post no longer qualifies for an article."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3147
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3173
 msgid "the picked post's review could not be read."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3148
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3174
 msgid "the pick has no review to match."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3149
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3175
 msgid "the post changed after it was picked; pick the current version again."
 msgstr ""
 
 #. translators: %s: the server's IP address, or "this server's address".
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3165
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3191
 #, php-format
 msgid "WeChat does not accept calls from %s. Add it to the IP whitelist under Basic Information > Developer Key in the WeChat Developers Platform."
 msgstr ""
 
 #. translators: %s: the server's IP address, or "this server's address".
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3165
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3191
 msgid "this server's address"
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3168
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3194
 msgid "The AppID or AppSecret is missing."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3169
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3195
 msgid "WeChat did not accept the AppSecret. Reset it in the WeChat Developers Platform and enter the new one."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3170
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3196
 msgid "WeChat did not accept the AppID."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3171
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3197
 msgid "The AppSecret is frozen in the WeChat Developers Platform."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3172
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3198
 msgid "This account may not use that WeChat interface."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3173
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3199
 msgid "The account reached WeChat's daily limit for this interface. Try again tomorrow."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3175
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3201
 msgid "Only published posts that anyone can read are sent."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3176
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3202
 msgid "The post has too little public text for an article."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3177
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3203
 msgid "No post could be made into an article: each must be published, readable by anyone, and have a featured image or an image in the text, in JPEG or PNG."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3178
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3204
 msgid "The current article needs a valid curated review before an automatic draft can be written."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3179
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3205
 msgid "The existing WeChat draft needs reconciliation. Its record was preserved; no replacement draft was created."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3180
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3206
 msgid "The Official Account already has its one draft for today, Singapore time. The next can be made tomorrow."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3181
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3207
 msgid "An earlier day's draft request got no answer. Check the draft box and reconcile that day before another draft is made."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3182
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3208
 msgid "Another draft is being made right now. Try again in a moment."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3183
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3209
 msgid "The day could not be reserved in the database, so nothing was sent. Try again."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3184
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3210
 msgid "The day's reservation was changed by another operation before the draft was sent, so nothing was written. Check the day's record."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3185
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3211
 msgid "WeChat accepted the draft, but the day's record could not be settled. Reconcile the day from the draft box before another draft is made."
 msgstr ""
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3186
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3212
 msgid "The scheduled run writes only the post picked for today, as it was picked. Pick the current version again."
 msgstr ""
 
 #. translators: %s: error code.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3192
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3218
 #, php-format
 msgid "WeChat refused the draft (%s)."
 msgstr ""
 
-#. translators: 1: how long ago, 2: what went wrong.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3209
-#, php-format
-msgid "Last draft %1$s ago failed: %2$s"
-msgstr ""
-
 #. translators: 1: how long ago, 2: why no draft was made.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3213
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3232
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3244
 #, php-format
 msgid "Last scheduled run %1$s ago made no draft: %2$s"
 msgstr ""
 
+#. translators: 1: how long ago, 2: what went wrong.
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3240
+#, php-format
+msgid "Last draft %1$s ago failed: %2$s"
+msgstr ""
+
 #. translators: %s: how long ago.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3216
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3247
 #, php-format
 msgid "Last scheduled run %s ago: no new featured post to send."
 msgstr ""
 
 #. translators: 1: how long ago, 2: number of articles.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3220
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3251
 #, php-format
 msgid "Last draft %1$s ago: %2$s article is in the WeChat draft box."
 msgid_plural "Last draft %1$s ago: %2$s articles are in the WeChat draft box."
@@ -6984,7 +6985,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: how long ago, 2: why the run did not go on.
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:3224
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3255
 #, php-format
 msgid "A later run %1$s ago made no draft: %2$s"
 msgstr ""

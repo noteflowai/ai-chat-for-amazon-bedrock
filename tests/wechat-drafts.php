@@ -1225,9 +1225,21 @@ $aicfab_note = new ReflectionMethod( 'AI_Chat_Bedrock_WeChat_Drafts', 'note_skip
 if ( PHP_VERSION_ID < 80100 ) {
 	$aicfab_note->setAccessible( true ); // Needed before PHP 8.1; deprecated since 8.5.
 }
-$aicfab_note->invoke( null, 'schedule', 'no_pick' );
+$aicfab_status_before = get_option( AI_Chat_Bedrock_WeChat_Drafts::STATUS_OPTION );
+// Same run (a refresh wrote the result, no post qualified): the day's reason is this run's candidate outcome, not a later run.
+$aicfab_note->invoke( null, 'schedule', 'no_pick', true );
 $aicfab_beside = drafts_last_run( $drafts );
-check_drafts( 'draft' === $aicfab_beside['result'] && 'no_pick' === $aicfab_beside['later_skip']['code'], 'A draft result is kept and the day\'s reason is recorded beside it.' );
+check_drafts( 'draft' === $aicfab_beside['result'] && 'no_pick' === $aicfab_beside['candidates']['code'] && ! isset( $aicfab_beside['later_skip'] ), 'A refresh result is kept and the day\'s reason is labelled as that run\'s candidate outcome.' );
+// A real later run that lost the lock: the holder's result is untouched and the skip is read beside it (01: no race can replace a result).
+$aicfab_note->invoke( null, 'schedule', 'locked' );
+$aicfab_later = drafts_last_run( $drafts );
+check_drafts( $aicfab_status_before === get_option( AI_Chat_Bedrock_WeChat_Drafts::STATUS_OPTION ) && 'draft' === $aicfab_later['result'] && 'locked' === $aicfab_later['later_skip']['code'], 'A skip never rewrites the status option: the holder\'s result survives a later skip.' );
+// A skip older than a result (the loser wrote first, the holder finished after) is not shown as later.
+$aicfab_old = get_option( AI_Chat_Bedrock_WeChat_Drafts::SKIP_OPTION );
+$aicfab_old['time'] -= 100;
+update_option( AI_Chat_Bedrock_WeChat_Drafts::SKIP_OPTION, $aicfab_old, false );
+check_drafts( ! isset( drafts_last_run( $drafts )['later_skip'] ) && 'draft' === drafts_last_run( $drafts )['result'], 'A skip older than the last result is not reported as a later run.' );
+check_drafts( false !== strpos( (string) file_get_contents( dirname( __DIR__ ) . '/uninstall.php' ), "'aicfab_wechat_drafts_skip'" ), 'Uninstalling removes the skip record too.' );
 check_drafts( false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_pick' ) ), 'picked' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_settle' ) ), 'Reconcile' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_daily_lost' ) ), 'nothing was written' ), 'The screen explains the new outcomes.' );
 
 // Wiring.

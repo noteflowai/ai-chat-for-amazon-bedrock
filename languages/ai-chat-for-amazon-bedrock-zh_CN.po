@@ -7817,9 +7817,7 @@ msgstr "定时运行只会写入今天选定的文章，且以选定时的版本
 msgid "Read the day's WeChat pick"
 msgstr "读取当天的微信选定文章"
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2469
-msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), and later_skip when a later run did not go on. Requires permission to publish posts."
-msgstr "某一天（默认今天，或明天，按新加坡日期）为微信公众号选定的文章，以及当天的草稿记录（如有）。只读取账本，不联系微信。还返回 last_run：最近一次运行何时、如何结束（结果为 draft、nothing 或 error，附代码：微信或插件的错误代码，或没有生成草稿的原因：disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed），以及后一次运行没有继续时的 later_skip。需要发布文章的权限。"
+
 
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:3139
 msgid "drafts are switched off."
@@ -7876,3 +7874,7 @@ msgstr "%1$s前的定时任务没有生成草稿：%2$s"
 #, php-format
 msgid "A later run %1$s ago made no draft: %2$s"
 msgstr "%1$s前的后一次运行没有生成草稿：%2$s"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2470
+msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts."
+msgstr "某一天（默认今天，或明天，按新加坡日期）为微信公众号选定的文章，以及当天的草稿记录（如有）。只读取账本，不联系微信。还返回 last_run：最近一次运行何时、如何结束（结果为 draft、nothing 或 error，附代码：微信或插件的错误代码，或没有生成草稿的原因：disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed）、后一次运行没有继续时的 later_skip，以及同一次运行更新了草稿但没有文章符合条件时的 candidates。需要发布文章的权限。"

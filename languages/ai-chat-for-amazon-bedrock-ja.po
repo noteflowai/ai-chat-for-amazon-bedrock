@@ -7828,9 +7828,7 @@ msgstr "定期実行は、今日選ばれた投稿を選ばれた時点の内容
 msgid "Read the day's WeChat pick"
 msgstr "その日の WeChat 選定記事を読む"
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2469
-msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), and later_skip when a later run did not go on. Requires permission to publish posts."
-msgstr "指定日 (既定は今日、または明日、シンガポール日付) に WeChat 公式アカウント向けに選ばれた投稿と、その日の下書き記録 (あれば)。台帳を読むだけで、WeChat には接続しません。last_run も返します。最後の実行がいつ、どう終わったか (結果は draft、nothing、error。コードは WeChat またはプラグインのエラーコード、または下書きを作らなかった理由: disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed)。後の実行が先に進まなかった場合は later_skip も返します。投稿を公開する権限が必要です。"
+
 
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:3139
 msgid "drafts are switched off."
@@ -7887,3 +7885,7 @@ msgstr "%1$s 前の定期実行では下書きを作りませんでした: %2$s"
 #, php-format
 msgid "A later run %1$s ago made no draft: %2$s"
 msgstr "%1$s 前の次の実行でも下書きを作りませんでした: %2$s"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2470
+msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts."
+msgstr "指定日 (既定は今日、または明日、シンガポール日付) に WeChat 公式アカウント向けに選ばれた投稿と、その日の下書き記録 (あれば)。台帳を読むだけで、WeChat には接続しません。last_run も返します。最後の実行がいつ、どう終わったか (結果は draft、nothing、error。コードは WeChat またはプラグインのエラーコード、または下書きを作らなかった理由: disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed)、後の実行が先に進まなかった場合の later_skip、同じ実行が下書きを更新したが条件を満たす投稿がなかった場合の candidates です。投稿を公開する権限が必要です。"

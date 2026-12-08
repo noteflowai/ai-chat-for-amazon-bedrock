@@ -27,6 +27,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	const CRON          = 'ai_chat_bedrock_wechat_drafts';
 	const ACCESS_KEY    = 'aicfab_wechat_access';
 	const STATUS_OPTION = 'aicfab_wechat_drafts';
+	const SKIP_OPTION   = 'aicfab_wechat_drafts_skip';
 
 	// Images uploaded once, per post and per featured image, so a later draft reuses them.
 	const IMAGES_META = '_aicfab_wechat_images';
@@ -2114,7 +2115,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 				self::note( array( 'nothing' => true ), 'schedule', array(), $found['reason'] );
 			} else {
 				// A refresh has written its own result; keep it and add the day's reason beside it.
-				self::note_skip( 'schedule', $found['reason'] );
+				self::note_skip( 'schedule', $found['reason'], true );
 			}
 			return;
 		}
@@ -2466,7 +2467,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			'ai-chat-bedrock/get-wechat-pick',
 			array(
 				'label'               => __( 'Read the day\'s WeChat pick', 'ai-chat-for-amazon-bedrock' ),
-				'description'         => __( 'The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day\'s draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), and later_skip when a later run did not go on. Requires permission to publish posts.', 'ai-chat-for-amazon-bedrock' ),
+				'description'         => __( 'The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day\'s draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts.', 'ai-chat-for-amazon-bedrock' ),
 				'input_schema'        => self::pick_read_schema(),
 				'output_schema'       => array( 'type' => 'object' ),
 				'execute_callback'    => array( $this, 'ability_get_pick' ),
@@ -2820,14 +2821,24 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			} elseif ( ! empty( $status['reason'] ) ) {
 				$last_run['code'] = (string) $status['reason'];
 			}
-			// A later run that did not go on, kept beside the result it did not replace.
-			if ( ! empty( $status['skip']['time'] ) && ! empty( $status['skip']['reason'] ) ) {
-				$last_run['later_skip'] = array(
-					'time'   => (int) $status['skip']['time'],
-					'source' => isset( $status['skip']['source'] ) ? (string) $status['skip']['source'] : '',
-					'code'   => (string) $status['skip']['reason'],
-				);
-			}
+		}
+		// A run that did not go on is read beside the result, never instead of it: a skip newer than the
+		// result is a later run (later_skip), or this run's own candidate outcome after a refresh (candidates).
+		$skip = self::skip_record();
+		if ( $skip && null === $last_run && ! $skip['same_run'] ) {
+			$last_run = array(
+				'time'   => $skip['time'],
+				'source' => $skip['source'],
+				'result' => 'nothing',
+				'code'   => $skip['reason'],
+			);
+		} elseif ( $skip && null !== $last_run && $skip['time'] >= $last_run['time'] ) {
+			$key              = $skip['same_run'] ? 'candidates' : 'later_skip';
+			$last_run[ $key ] = $skip['same_run'] ? array( 'code' => $skip['reason'] ) : array(
+				'time'   => $skip['time'],
+				'source' => $skip['source'],
+				'code'   => $skip['reason'],
+			);
 		}
 		return array(
 			'account'  => $account_id,
@@ -3103,29 +3114,44 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	}
 
 	/**
-	 * Remember that a run did not go on, beside the last real result and without erasing it.
+	 * Remember that a run did not go on, in its own option so that it can never replace a result.
 	 *
-	 * @param string $source schedule or manual.
-	 * @param string $reason Short code: disabled, no_credentials, schedule_off, locked, or a day's reason.
+	 * The status option holds the last real result and is written only where a result is made; a run that
+	 * lost the lock or never started writes here, and a reader compares the times.
+	 *
+	 * @param string $source   schedule or manual.
+	 * @param string $reason   Short code: disabled, no_credentials, schedule_off, locked, or a day's reason.
+	 * @param bool   $same_run True when the run also wrote a result (a refresh) and this is its candidate outcome.
 	 */
-	private static function note_skip( $source, $reason ) {
-		$status = get_option( self::STATUS_OPTION, array() );
-		if ( ! is_array( $status ) || empty( $status['time'] ) ) {
-			$status = array(
-				'time'    => time(),
-				'source'  => $source,
-				'skipped' => 0,
-				'nothing' => true,
-				'reason'  => $reason,
-			);
-		} else {
-			$status['skip'] = array(
-				'time'   => time(),
-				'source' => $source,
-				'reason' => $reason,
-			);
+	private static function note_skip( $source, $reason, $same_run = false ) {
+		update_option(
+			self::SKIP_OPTION,
+			array(
+				'time'     => time(),
+				'source'   => $source,
+				'reason'   => $reason,
+				'same_run' => (bool) $same_run,
+			),
+			false
+		);
+	}
+
+	/**
+	 * The stored skip record, or null when there is none or it is malformed.
+	 *
+	 * @return array|null time, source, reason, same_run.
+	 */
+	private static function skip_record() {
+		$skip = get_option( self::SKIP_OPTION, array() );
+		if ( ! is_array( $skip ) || empty( $skip['time'] ) || empty( $skip['reason'] ) ) {
+			return null;
 		}
-		update_option( self::STATUS_OPTION, $status, false );
+		return array(
+			'time'     => (int) $skip['time'],
+			'source'   => isset( $skip['source'] ) ? (string) $skip['source'] : '',
+			'reason'   => (string) $skip['reason'],
+			'same_run' => ! empty( $skip['same_run'] ),
+		);
 	}
 
 	/**
@@ -3199,7 +3225,12 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 */
 	public static function status_summary() {
 		$status = get_option( self::STATUS_OPTION, array() );
+		$skip   = self::skip_record();
 		if ( ! is_array( $status ) || empty( $status['time'] ) ) {
+			if ( $skip && ! $skip['same_run'] ) {
+				/* translators: 1: how long ago, 2: why no draft was made. */
+				return sprintf( __( 'Last scheduled run %1$s ago made no draft: %2$s', 'ai-chat-for-amazon-bedrock' ), human_time_diff( $skip['time'], time() ), self::skip_text( $skip['reason'] ) );
+			}
 			return '';
 		}
 		$ago = human_time_diff( (int) $status['time'], time() );
@@ -3219,9 +3250,9 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			/* translators: 1: how long ago, 2: number of articles. */
 			$text = sprintf( _n( 'Last draft %1$s ago: %2$s article is in the WeChat draft box.', 'Last draft %1$s ago: %2$s articles are in the WeChat draft box.', (int) $status['posts'], 'ai-chat-for-amazon-bedrock' ), $ago, number_format_i18n( (int) $status['posts'] ) );
 		}
-		if ( ! empty( $status['skip']['time'] ) && ! empty( $status['skip']['reason'] ) ) {
+		if ( $skip && ! $skip['same_run'] && $skip['time'] >= (int) $status['time'] ) {
 			/* translators: 1: how long ago, 2: why the run did not go on. */
-			$text .= ' ' . sprintf( __( 'A later run %1$s ago made no draft: %2$s', 'ai-chat-for-amazon-bedrock' ), human_time_diff( (int) $status['skip']['time'], time() ), self::skip_text( (string) $status['skip']['reason'] ) );
+			$text .= ' ' . sprintf( __( 'A later run %1$s ago made no draft: %2$s', 'ai-chat-for-amazon-bedrock' ), human_time_diff( $skip['time'], time() ), self::skip_text( $skip['reason'] ) );
 		}
 		return $text;
 	}
