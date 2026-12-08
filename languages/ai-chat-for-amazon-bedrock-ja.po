@@ -7829,6 +7829,63 @@ msgid "Read the day's WeChat pick"
 msgstr "その日の WeChat 選定記事を読む"
 
 
-#: includes/class-ai-chat-bedrock-wechat-drafts.php:2407
-msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Requires permission to publish posts."
-msgstr "指定日 (既定は今日、または明日、シンガポール日付) に WeChat 公式アカウント向けに選ばれた投稿と、その日の下書き記録 (あれば)。台帳を読むだけで、WeChat には接続しません。投稿を公開する権限が必要です。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3139
+msgid "drafts are switched off."
+msgstr "下書き機能がオフです。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3140
+msgid "the AppID or AppSecret is missing or cannot be read."
+msgstr "AppID または AppSecret がないか、読み取れません。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3141
+msgid "the schedule is off."
+msgstr "スケジュールがオフです。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3142
+msgid "another run was already in progress."
+msgstr "別の実行がすでに進行中でした。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3143
+msgid "no post is picked for today."
+msgstr "今日の投稿が選ばれていません。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3144
+msgid "the picked post no longer exists."
+msgstr "選ばれた投稿がもう存在しません。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3145
+msgid "the picked post was already sent."
+msgstr "選ばれた投稿はすでに送信済みです。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3146
+msgid "the picked post no longer qualifies for an article."
+msgstr "選ばれた投稿は記事の条件を満たさなくなりました。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3147
+msgid "the picked post's review could not be read."
+msgstr "選ばれた投稿のレビューを読み取れませんでした。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3148
+msgid "the pick has no review to match."
+msgstr "この選択には照合するレビューがありません。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3149
+msgid "the post changed after it was picked; pick the current version again."
+msgstr "投稿が選択後に変更されました。現在の版をもう一度選んでください。"
+
+#. translators: 1: how long ago, 2: why no draft was made.
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3213
+#, php-format
+msgid "Last scheduled run %1$s ago made no draft: %2$s"
+msgstr "%1$s 前の定期実行では下書きを作りませんでした: %2$s"
+
+#. translators: 1: how long ago, 2: why the run did not go on.
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:3224
+#, php-format
+msgid "A later run %1$s ago made no draft: %2$s"
+msgstr "%1$s 前の次の実行でも下書きを作りませんでした: %2$s"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:2470
+msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts."
+msgstr "指定日 (既定は今日、または明日、シンガポール日付) に WeChat 公式アカウント向けに選ばれた投稿と、その日の下書き記録 (あれば)。台帳を読むだけで、WeChat には接続しません。last_run も返します。最後の実行がいつ、どう終わったか (結果は draft、nothing、error。コードは WeChat またはプラグインのエラーコード、または下書きを作らなかった理由: disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed)、後の実行が先に進まなかった場合の later_skip、同じ実行が下書きを更新したが条件を満たす投稿がなかった場合の candidates です。投稿を公開する権限が必要です。"

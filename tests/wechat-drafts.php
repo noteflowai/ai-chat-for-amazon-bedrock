@@ -1164,6 +1164,82 @@ check_drafts( ! is_wp_error( $aicfab_read_today ) && 1 === $aicfab_read_today['p
 AI_Chat_Bedrock_WeChat_Drafts::run();
 $aicfab_read_after = $drafts->ability_get_pick( array() );
 check_drafts( 'accepted' === $aicfab_read_after['draft']['status'] && array( 1 ) === $aicfab_read_after['draft']['post_ids'] && ! isset( $aicfab_read_after['draft']['attempt'], $aicfab_read_after['draft']['payload'] ), 'After the run the reader sees the day\'s accepted draft without the writer\'s attempt or frozen payload.' );
+// A run that makes no draft leaves a code, which a reader sees without contacting WeChat.
+function drafts_last_run( $drafts ) {
+	$read = $drafts->ability_get_pick( array() );
+	return $read['last_run'];
+}
+function drafts_code_case( $code, $setup, $drafts, $long ) {
+	drafts_fresh_day( $long );
+	delete_option( AI_Chat_Bedrock_WeChat_Drafts::STATUS_OPTION );
+	$setup();
+	AI_Chat_Bedrock_WeChat_Drafts::run();
+	$last = drafts_last_run( $drafts );
+	check_drafts( is_array( $last ) && 'nothing' === $last['result'] && $code === $last['code'] && 'schedule' === $last['source'] && ! isset( $last['later_skip'] ) && array() === AI_Chat_Bedrock_WeChat_Drafts::daily_drafts(), 'A run with no draft leaves the code ' . $code . ' for the reader.' );
+	return $last;
+}
+drafts_code_case( 'no_pick', function () {}, $drafts, $long );
+drafts_code_case( 'disabled', function () { drafts_settings( array( 'wechat_drafts_enabled' => false, 'wechat_drafts_schedule' => 'daily' ) ); }, $drafts, $long );
+drafts_code_case( 'no_credentials', function () { drafts_settings( array( 'wechat_app_secret' => '', 'wechat_drafts_schedule' => 'daily' ) ); }, $drafts, $long );
+drafts_code_case( 'schedule_off', function () { drafts_settings( array( 'wechat_drafts_schedule' => 'off' ) ); }, $drafts, $long );
+drafts_code_case( 'locked', function () { AI_Chat_Bedrock_Security::acquire_lock( AI_Chat_Bedrock_WeChat_Drafts::LOCK_OPTION, 600 ); }, $drafts, $long );
+drafts_code_case( 'pick_post_missing', function () { drafts_pick( 1 ); unset( $GLOBALS['aicfab_posts'][1] ); }, $drafts, $long );
+drafts_code_case( 'shortfall', function () { drafts_pick( 1 ); $GLOBALS['aicfab_posts'][1]->post_status = 'draft'; }, $drafts, $long );
+drafts_code_case( 'no_review_digest', function () {
+	drafts_pick( 1 );
+	$ledger = AI_Chat_Bedrock_WeChat_Drafts::ledger();
+	unset( $ledger['picks'][ AICFAB_APP_ID ][ AI_Chat_Bedrock_WeChat_Drafts::today() ]['review_digest'] );
+	update_option( AI_Chat_Bedrock_WeChat_Drafts::DAILY_OPTION, $ledger, false );
+}, $drafts, $long );
+drafts_code_case( 'review_changed', function () {
+	drafts_pick( 1 );
+	$ledger = AI_Chat_Bedrock_WeChat_Drafts::ledger();
+	$ledger['picks'][ AICFAB_APP_ID ][ AI_Chat_Bedrock_WeChat_Drafts::today() ]['review_digest'] = str_repeat( '0', 64 );
+	update_option( AI_Chat_Bedrock_WeChat_Drafts::DAILY_OPTION, $ledger, false );
+}, $drafts, $long );
+// A post sent already: the run ends with already_sent after its own accepted draft.
+drafts_fresh_day( $long );
+drafts_pick( 1 );
+AI_Chat_Bedrock_WeChat_Drafts::run();
+AI_Chat_Bedrock_WeChat_Drafts::run();
+$aicfab_again = drafts_last_run( $drafts );
+check_drafts( 'nothing' === $aicfab_again['result'] && 'already_sent' === $aicfab_again['code'], 'A second run the same day after the draft leaves already_sent.' );
+// An error is reported by its code only: no address, no media id.
+drafts_fresh_day( $long );
+drafts_pick( 1 );
+$GLOBALS['aicfab_replies']['draft/add'] = array( '{"errcode":40164,"errmsg":"invalid ip 203.0.113.9, not in whitelist"}' );
+AI_Chat_Bedrock_WeChat_Drafts::run();
+$aicfab_err = drafts_last_run( $drafts );
+check_drafts( 'error' === $aicfab_err['result'] && 'wx_40164' === $aicfab_err['code'] && ! isset( $aicfab_err['ip'], $aicfab_err['media_id'] ) && false === strpos( wp_json_encode( $aicfab_err ), '203.0.113.9' ), 'An error run reads as its error code, without the address or a media id.' );
+// R1: a skip after an error keeps the error, on the screen and in last_run.
+drafts_settings( array( 'wechat_drafts_enabled' => false ) );
+AI_Chat_Bedrock_WeChat_Drafts::run();
+$aicfab_kept = drafts_last_run( $drafts );
+$aicfab_screen = AI_Chat_Bedrock_WeChat_Drafts::status_summary();
+check_drafts( 'error' === $aicfab_kept['result'] && 'wx_40164' === $aicfab_kept['code'] && 'disabled' === $aicfab_kept['later_skip']['code'] && false !== strpos( $aicfab_screen, 'failed' ) && false !== strpos( $aicfab_screen, 'switched off' ), 'A run that does not go on keeps the last error and names why beside it.' );
+// R2: a day's reason beside a refresh result that is kept.
+drafts_fresh_day( $long );
+drafts_pick( 1 );
+AI_Chat_Bedrock_WeChat_Drafts::run();
+$aicfab_note = new ReflectionMethod( 'AI_Chat_Bedrock_WeChat_Drafts', 'note_skip' );
+if ( PHP_VERSION_ID < 80100 ) {
+	$aicfab_note->setAccessible( true ); // Needed before PHP 8.1; deprecated since 8.5.
+}
+$aicfab_status_before = get_option( AI_Chat_Bedrock_WeChat_Drafts::STATUS_OPTION );
+// Same run (a refresh wrote the result, no post qualified): the day's reason is this run's candidate outcome, not a later run.
+$aicfab_note->invoke( null, 'schedule', 'no_pick', true );
+$aicfab_beside = drafts_last_run( $drafts );
+check_drafts( 'draft' === $aicfab_beside['result'] && 'no_pick' === $aicfab_beside['candidates']['code'] && ! isset( $aicfab_beside['later_skip'] ), 'A refresh result is kept and the day\'s reason is labelled as that run\'s candidate outcome.' );
+// A real later run that lost the lock: the holder's result is untouched and the skip is read beside it (01: no race can replace a result).
+$aicfab_note->invoke( null, 'schedule', 'locked' );
+$aicfab_later = drafts_last_run( $drafts );
+check_drafts( $aicfab_status_before === get_option( AI_Chat_Bedrock_WeChat_Drafts::STATUS_OPTION ) && 'draft' === $aicfab_later['result'] && 'locked' === $aicfab_later['later_skip']['code'], 'A skip never rewrites the status option: the holder\'s result survives a later skip.' );
+// A skip older than a result (the loser wrote first, the holder finished after) is not shown as later.
+$aicfab_old = get_option( AI_Chat_Bedrock_WeChat_Drafts::SKIP_OPTION );
+$aicfab_old['time'] -= 100;
+update_option( AI_Chat_Bedrock_WeChat_Drafts::SKIP_OPTION, $aicfab_old, false );
+check_drafts( ! isset( drafts_last_run( $drafts )['later_skip'] ) && 'draft' === drafts_last_run( $drafts )['result'], 'A skip older than the last result is not reported as a later run.' );
+check_drafts( false !== strpos( (string) file_get_contents( dirname( __DIR__ ) . '/uninstall.php' ), "'aicfab_wechat_drafts_skip'" ), 'Uninstalling removes the skip record too.' );
 check_drafts( false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_pick' ) ), 'picked' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_settle' ) ), 'Reconcile' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::describe( new WP_Error( 'wx_daily_lost' ) ), 'nothing was written' ), 'The screen explains the new outcomes.' );
 
 // Wiring.
