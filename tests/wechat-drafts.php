@@ -1852,6 +1852,19 @@ $refused = ( new AI_Chat_Bedrock_WeChat_Drafts() )->ability_set_edition( drafts_
 $GLOBALS['aicfab_http'] = array();
 check_drafts( is_wp_error( $refused ) && 'content_too_long' === $refused->get_error_code() && array() === $GLOBALS['aicfab_http'] && 'content_too_long' === ( new AI_Chat_Bedrock_WeChat_Drafts() )->ability_get_review( array( 'post_id' => 1 ) )->get_error_code() && is_wp_error( ( new AI_Chat_Bedrock_WeChat_Drafts() )->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'An oversized edition with the option on cannot be reviewed or sent; no call goes to WeChat.' );
 
+// A manual creation of an oversized article with the address left empty: refused before the cover or any image is uploaded.
+drafts_reset();
+drafts_settings( array( 'wechat_drafts_no_link' => true ) );
+$GLOBALS['aicfab_posts'][1]->post_content = '<p>' . str_repeat( '长', 20000 ) . '</p><img src="https://example.test/wp-content/uploads/2026/10/robot.jpg">';
+$manual = AI_Chat_Bedrock_WeChat_Drafts::create( array( 1 ), null, 'manual' );
+$wrote  = array_intersect( drafts_paths(), array( 'material/add_material', 'media/uploadimg', 'draft/add', 'draft/update' ) );
+check_drafts( is_wp_error( $manual ) && array() === $wrote, 'Manual creation of an oversized no-link article uploads no cover or image and writes no draft.' );
+drafts_settings();
+drafts_reset();
+drafts_settings();
+$GLOBALS['aicfab_posts'][1]->post_content = '<p>' . str_repeat( '长', 20000 ) . '</p>';
+$linked = AI_Chat_Bedrock_WeChat_Drafts::create( array( 1 ), null, 'manual' );
+check_drafts( ! is_wp_error( $linked ) && in_array( 'draft/add', drafts_paths(), true ), 'With the address, the same oversized article is still cut and sent as before.' );
 array_map( 'unlink', glob( $aicfab_uploads . '/2026/10/*' ) );
 @rmdir( $aicfab_uploads . '/2026/10' );
 @rmdir( $aicfab_uploads . '/2026' );

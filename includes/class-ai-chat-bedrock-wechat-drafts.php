@@ -1010,16 +1010,42 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		if ( is_wp_error( $edition ) ) {
 			return $edition;
 		}
+		// Without an address behind Read more an article that does not fit is refused before the cover
+		// or any image is uploaded: the render here stands every image in without sending it.
+		if ( ! self::has_link( $options ) ) {
+			$check = self::content(
+				$post,
+				array(),
+				$edition,
+				static function () {
+					return 'https://image.invalid/check';
+				},
+				false
+			);
+			if ( is_wp_error( $check ) ) {
+				return $check;
+			}
+		}
 		$account = self::account( $options );
 		$cover   = self::cover( $post, $account, $edition );
 		if ( is_wp_error( $cover ) ) {
 			return $cover;
 		}
-		$content = self::content( $post, $account, $edition, null, '' !== self::source_url( $post, $options ) );
+		$content = self::content( $post, $account, $edition, null, self::has_link( $options ) );
 		if ( is_wp_error( $content ) ) {
 			return $content;
 		}
 		return self::article_fields( $post, $options, $edition, $content, $cover );
+	}
+
+	/**
+	 * Whether WeChat's "Read more" has an address behind it.
+	 *
+	 * @param array $options Settings.
+	 * @return bool
+	 */
+	public static function has_link( $options ) {
+		return ! ( is_array( $options ) && ! empty( $options['wechat_drafts_no_link'] ) );
 	}
 
 	/**
@@ -1175,7 +1201,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		$language = AI_Chat_Bedrock_Content::language( $post );
 		$switched = isset( $locales[ $language ] ) && function_exists( 'switch_to_locale' ) && switch_to_locale( $locales[ $language ] );
 		try {
-			$html = self::clean_html( $edition['html'], '' !== self::source_url( $post, $options ) );
+			$html = self::clean_html( $edition['html'], self::has_link( $options ) );
 		} finally {
 			if ( $switched ) {
 				restore_previous_locale();
@@ -1216,7 +1242,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 				$file = self::local_image( $src, self::IMAGE_BYTES );
 				return null === $file ? '' : 'https://image.invalid/' . hash_file( 'sha256', $file['path'] );
 			},
-			'' !== self::source_url( $post, $options )
+			self::has_link( $options )
 		);
 		if ( is_wp_error( $article ) ) {
 			return $article;
