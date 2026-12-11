@@ -1509,6 +1509,13 @@ $old_author = $GLOBALS['aicfab_options']['wechat_drafts_author'];
 $GLOBALS['aicfab_options']['wechat_drafts_author'] = '新的公众号署名';
 check_drafts( is_wp_error( $drafts->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'A conversion option change needs renewed review before any API.' );
 $GLOBALS['aicfab_options']['wechat_drafts_author'] = $old_author;
+// "Read more" left empty for a site readers cannot open: the article carries no address, and the review made with the address no longer matches.
+check_drafts( 'https://example.test/?p=1' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], $GLOBALS['aicfab_options'] ) && 'https://example.test/?p=1' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], array( 'wechat_drafts_no_link' => false ) ), 'By default the post is the address behind "Read more".' );
+$GLOBALS['aicfab_options']['wechat_drafts_no_link'] = true;
+check_drafts( '' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], $GLOBALS['aicfab_options'] ), 'With the option the address is empty.' );
+check_drafts( is_wp_error( $drafts->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'Leaving "Read more" empty changes what WeChat receives, so a review made before needs renewing.' );
+unset( $GLOBALS['aicfab_options']['wechat_drafts_no_link'] );
+check_drafts( 'https://example.test/?p=1' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], $GLOBALS['aicfab_options'] ) , 'Without the option the address returns.' );
 update_post_meta( 1, AI_Chat_Bedrock_WeChat_Drafts::VIDEO_META, 'wxv_1234567890' );
 check_drafts( is_wp_error( $drafts->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'A video player choice change invalidates the reviewed version.' );
 delete_post_meta( 1, AI_Chat_Bedrock_WeChat_Drafts::VIDEO_META );

@@ -1023,6 +1023,20 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	}
 
 	/**
+	 * The address behind WeChat's "Read more": the post, or nothing when the site is not meant to be opened by readers.
+	 *
+	 * The review binds this field with the rest of the article, so changing the setting changes the digest of every
+	 * review made before it: those posts are reviewed again, as for any other change to what WeChat receives.
+	 *
+	 * @param WP_Post $post    Post.
+	 * @param array   $options Settings.
+	 * @return string
+	 */
+	public static function source_url( $post, $options ) {
+		return is_array( $options ) && ! empty( $options['wechat_drafts_no_link'] ) ? '' : (string) get_permalink( $post );
+	}
+
+	/**
 	 * The article the writer sends, from its content and cover. The review binds the same
 	 * fields, so what it covers is what WeChat receives.
 	 *
@@ -1040,7 +1054,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			'author'                => self::author( $options ),
 			'digest'                => null !== $edition ? $edition['record']['excerpt'] : self::digest( $post, $content ),
 			'content'               => $content,
-			'content_source_url'    => (string) get_permalink( $post ),
+			'content_source_url'    => self::source_url( $post, $options ),
 			'thumb_media_id'        => $cover,
 			'need_open_comment'     => 0,
 			'only_fans_can_comment' => 0,

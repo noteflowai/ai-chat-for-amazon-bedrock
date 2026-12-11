@@ -7014,6 +7014,10 @@ msgstr "微信中显示的作者"
 msgid "Email the site when a scheduled draft is ready"
 msgstr "定时草稿就绪后发邮件给站点"
 
+#: admin/trait-ai-chat-bedrock-admin-channels.php:114
+msgid "Leave WeChat's \"Read more\" link empty, for a site readers cannot open; reviews made before the change are made again"
+msgstr "留空微信的「阅读原文」链接，适用于读者无法打开的站点；更改前已做的审核需重新进行"
+
 #: admin/trait-ai-chat-bedrock-admin-channels.php:115
 msgid "Remove the saved AppSecret"
 msgstr "删除已保存的 AppSecret"
