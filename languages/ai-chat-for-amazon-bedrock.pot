@@ -6679,6 +6679,10 @@ msgstr ""
 msgid "▶ Watch this lesson's video on the site: tap \"Read more\" at the end."
 msgstr ""
 
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1540
+msgid "▶ This lesson has a video that WeChat does not show here."
+msgstr ""
+
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:1770
 msgid "(tap \"Read more\" at the end to open it)"
 msgstr ""

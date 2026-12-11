@@ -7401,6 +7401,10 @@ msgstr "ここからもう一度送ると、WeChat で加えた変更も含め�
 msgid "▶ Watch this lesson's video on the site: tap \"Read more\" at the end."
 msgstr "▶ このレッスンの動画は、末尾の「原文を読む」からサイトでご覧ください。"
 
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1540
+msgid "▶ This lesson has a video that WeChat does not show here."
+msgstr "▶ このレッスンには、WeChatではここに表示できない動画があります。"
+
 #: admin/trait-ai-chat-bedrock-admin-channels.php:56
 msgid "AppID, for safe mode and drafts"
 msgstr "AppID (安全モードと下書きに必要)"

@@ -7390,6 +7390,10 @@ msgstr "在这里再次发送会用当前版本替换草稿，包括您在微信
 msgid "▶ Watch this lesson's video on the site: tap \"Read more\" at the end."
 msgstr "▶ 本课视频请点击文末「阅读原文」，在网站观看。"
 
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1540
+msgid "▶ This lesson has a video that WeChat does not show here."
+msgstr "▶ 本课有一段视频，微信中无法在此显示。"
+
 #: admin/trait-ai-chat-bedrock-admin-channels.php:56
 msgid "AppID, for safe mode and drafts"
 msgstr "AppID（安全模式和草稿都需要）"
