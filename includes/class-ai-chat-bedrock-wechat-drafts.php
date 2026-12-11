@@ -1010,16 +1010,56 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		if ( is_wp_error( $edition ) ) {
 			return $edition;
 		}
+		// Without an address behind Read more an article that does not fit is refused before the cover
+		// or any image is uploaded: the render here stands every image in without sending it.
+		if ( ! self::has_link( $options ) ) {
+			$check = self::content(
+				$post,
+				array(),
+				$edition,
+				static function () {
+					return 'https://image.invalid/check';
+				},
+				false
+			);
+			if ( is_wp_error( $check ) ) {
+				return $check;
+			}
+		}
 		$account = self::account( $options );
 		$cover   = self::cover( $post, $account, $edition );
 		if ( is_wp_error( $cover ) ) {
 			return $cover;
 		}
-		$content = self::content( $post, $account, $edition );
+		$content = self::content( $post, $account, $edition, null, self::has_link( $options ) );
 		if ( is_wp_error( $content ) ) {
 			return $content;
 		}
 		return self::article_fields( $post, $options, $edition, $content, $cover );
+	}
+
+	/**
+	 * Whether WeChat's "Read more" has an address behind it.
+	 *
+	 * @param array $options Settings.
+	 * @return bool
+	 */
+	public static function has_link( $options ) {
+		return ! ( is_array( $options ) && ! empty( $options['wechat_drafts_no_link'] ) );
+	}
+
+	/**
+	 * The address behind WeChat's "Read more": the post, or nothing when the site is not meant to be opened by readers.
+	 *
+	 * The review binds this field with the rest of the article, so changing the setting changes the digest of every
+	 * review made before it: those posts are reviewed again, as for any other change to what WeChat receives.
+	 *
+	 * @param WP_Post $post    Post.
+	 * @param array   $options Settings.
+	 * @return string
+	 */
+	public static function source_url( $post, $options ) {
+		return is_array( $options ) && ! empty( $options['wechat_drafts_no_link'] ) ? '' : (string) get_permalink( $post );
 	}
 
 	/**
@@ -1040,7 +1080,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			'author'                => self::author( $options ),
 			'digest'                => null !== $edition ? $edition['record']['excerpt'] : self::digest( $post, $content ),
 			'content'               => $content,
-			'content_source_url'    => (string) get_permalink( $post ),
+			'content_source_url'    => self::source_url( $post, $options ),
 			'thumb_media_id'        => $cover,
 			'need_open_comment'     => 0,
 			'only_fans_can_comment' => 0,
@@ -1161,7 +1201,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		$language = AI_Chat_Bedrock_Content::language( $post );
 		$switched = isset( $locales[ $language ] ) && function_exists( 'switch_to_locale' ) && switch_to_locale( $locales[ $language ] );
 		try {
-			$html = self::clean_html( $edition['html'] );
+			$html = self::clean_html( $edition['html'], self::has_link( $options ) );
 		} finally {
 			if ( $switched ) {
 				restore_previous_locale();
@@ -1178,7 +1218,8 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			'excerpt'            => $edition['record']['excerpt'],
 			'guest_html'         => $edition['html'],
 			'conversion_html'    => $html,
-			'permalink'          => (string) get_permalink( $post ),
+			// Only what is sent is bound: with "Read more" left empty the address is not shown either.
+			'permalink'          => self::source_url( $post, $options ),
 			'language'           => AI_Chat_Bedrock_Content::language( $post ),
 			'selection_language' => self::language(),
 			'locale'             => function_exists( 'get_locale' ) ? get_locale() : '',
@@ -1200,7 +1241,8 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			static function ( $src ) {
 				$file = self::local_image( $src, self::IMAGE_BYTES );
 				return null === $file ? '' : 'https://image.invalid/' . hash_file( 'sha256', $file['path'] );
-			}
+			},
+			self::has_link( $options )
 		);
 		if ( is_wp_error( $article ) ) {
 			return $article;
@@ -1422,7 +1464,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 *                               review renders the article with one, so it binds the result.
 	 * @return string|WP_Error
 	 */
-	public static function content( $post, $account, $edition = null, $resolve = null ) {
+	public static function content( $post, $account, $edition = null, $resolve = null, $linked = true ) {
 		if ( null === $edition && metadata_exists( 'post', $post->ID, self::EDITION_META ) ) {
 			$edition = self::edition_for_post( $post );
 		}
@@ -1438,9 +1480,10 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		$language = AI_Chat_Bedrock_Content::language( $post );
 		$switched = isset( $locales[ $language ] ) && function_exists( 'switch_to_locale' ) && switch_to_locale( $locales[ $language ] );
 		$video    = self::video_id( $post->ID );
-		$html     = null !== $edition ? self::clean_html( $edition['html'] ) : self::clean_html( self::without_players( AI_Chat_Bedrock_Content::render_as_guest( $post ), $video ) );
-		$more     = self::style( '<p>' . esc_html__( 'Tap "Read more" for the full article on the site.', 'ai-chat-for-amazon-bedrock' ) . '</p>' );
-		$fallback = esc_html__( 'If the video does not show, tap "Read more" to watch it on the site.', 'ai-chat-for-amazon-bedrock' );
+		$html     = null !== $edition ? self::clean_html( $edition['html'], $linked ) : self::clean_html( self::without_players( AI_Chat_Bedrock_Content::render_as_guest( $post ), $video, $linked ), $linked );
+		// Without an address behind "Read more", nothing tells readers to tap it.
+		$more     = $linked ? self::style( '<p>' . esc_html__( 'Tap "Read more" for the full article on the site.', 'ai-chat-for-amazon-bedrock' ) . '</p>' ) : '';
+		$fallback = $linked ? esc_html__( 'If the video does not show, tap "Read more" to watch it on the site.', 'ai-chat-for-amazon-bedrock' ) : '';
 		if ( $switched ) {
 			restore_previous_locale();
 		}
@@ -1482,7 +1525,11 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		// An image that could not be used leaves nothing behind.
 		$html = self::style( self::without_empty( $html ) );
 		if ( '' !== $video ) {
-			$html = preg_replace( '#<p\b[^>]*>' . preg_quote( self::VIDEO_MARK, '#' ) . '</p>#', self::player( $video ) . '<p style="' . self::STYLES['caption'] . '">' . $fallback . '</p>', $html, 1 );
+			$html = preg_replace( '#<p\b[^>]*>' . preg_quote( self::VIDEO_MARK, '#' ) . '</p>#', self::player( $video ) . ( '' !== $fallback ? '<p style="' . self::STYLES['caption'] . '">' . $fallback . '</p>' : '' ), $html, 1 );
+		}
+		$fitted = self::fit( $html, $more, $linked );
+		if ( is_wp_error( $fitted ) ) {
+			return $fitted;
 		}
 		// Only the image tags made above get their address: the same text written in the
 		// article stays as written.
@@ -1491,7 +1538,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			function ( $found ) use ( $urls ) {
 				return isset( $urls[ $found[1] ] ) ? '<img src="' . $urls[ $found[1] ] . '"' : $found[0];
 			},
-			self::fit( $html, $more )
+			$fitted
 		);
 	}
 
@@ -1505,9 +1552,9 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 * @param string $html Post HTML.
 	 * @return string
 	 */
-	public static function without_players( $html, $video = '' ) {
+	public static function without_players( $html, $video = '', $linked = true ) {
 		$placed = false;
-		$note   = function ( $poster ) use ( $video, &$placed ) {
+		$note   = function ( $poster ) use ( $video, &$placed, $linked ) {
 			// The first player becomes the video uploaded to WeChat, when there is one.
 			if ( '' !== $video && ! $placed ) {
 				$placed = true;
@@ -1515,7 +1562,8 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 			}
 			$image = '' !== $poster ? '<p><img src="' . esc_url( $poster ) . '" alt=""></p>' : '';
 			// For readers: the video is watched on the site, from Read more.
-			return $image . '<blockquote><p>' . esc_html__( '▶ Watch this lesson\'s video on the site: tap "Read more" at the end.', 'ai-chat-for-amazon-bedrock' ) . '</p></blockquote>';
+			$line = $linked ? esc_html__( '▶ Watch this lesson\'s video on the site: tap "Read more" at the end.', 'ai-chat-for-amazon-bedrock' ) : esc_html__( '▶ This lesson has a video that WeChat does not show here.', 'ai-chat-for-amazon-bedrock' );
+			return $image . '<blockquote><p>' . $line . '</p></blockquote>';
 		};
 		// A video block, with its caption, or a video on its own.
 		$html = preg_replace_callback(
@@ -1699,12 +1747,17 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 *
 	 * @param string $html HTML.
 	 * @param string $more Last line.
-	 * @return string
+	 * @param bool   $cut_allowed Whether a longer article may be cut. Cut text is completed by the site, from Read more,
+	 *                     so without that link a longer article is refused instead.
+	 * @return string|WP_Error
 	 */
-	public static function fit( $html, $more ) {
+	public static function fit( $html, $more, $cut_allowed = true ) {
 		$room = self::MAX_CONTENT - AI_Chat_Bedrock_Security::string_length( $more );
 		if ( AI_Chat_Bedrock_Security::string_length( $html ) <= $room && strlen( $html ) + strlen( $more ) <= self::MAX_BYTES ) {
 			return $html . $more;
+		}
+		if ( ! $cut_allowed ) {
+			return new WP_Error( 'content_too_long', 'The article is longer than WeChat accepts and "Read more" has no address to complete it; no draft was written.' );
 		}
 		$cut  = AI_Chat_Bedrock_Security::string_substr( $html, 0, $room );
 		$over = strlen( $cut ) + strlen( $more ) - self::MAX_BYTES;
@@ -1735,7 +1788,7 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 	 * @param string $html HTML.
 	 * @return string
 	 */
-	public static function clean_html( $html ) {
+	public static function clean_html( $html, $linked = true ) {
 		$html = preg_replace( '#<(script|style|iframe|noscript|form|video|audio|svg|button|nav)\b[^>]*>.*?</\1>#is', '', (string) $html );
 		$html = preg_replace( '#<!--.*?-->#s', '', $html );
 		// A folded section is shown open: its toggle's label goes when a heading saying the same
@@ -1753,17 +1806,17 @@ class AI_Chat_Bedrock_WeChat_Drafts {
 		$html = preg_replace( '#<a\b(?=[^>]*(?:wp-login\.php|class="[^"]*(?:\bbtn\b|_btn\b|-btn\b|\bbutton\b|button__link|wp-element-button)))[^>]*>.*?</a>#is', '', $html );
 		// A link that is a whole item or paragraph, such as a quiz or an online lab, is opened
 		// from Read more, since WeChat does not open it; the reader is told so.
-		$hint = esc_html__( '(tap "Read more" at the end to open it)', 'ai-chat-for-amazon-bedrock' );
+		$hint = $linked ? esc_html__( '(tap "Read more" at the end to open it)', 'ai-chat-for-amazon-bedrock' ) : '';
 		$lone = '\s*<a\b[^>]*>((?:(?!</?a\b).)*?)</a>\s*';
 		// A list of links only, such as further reading, gets the hint once, after it.
 		$html = preg_replace_callback(
 			'#<(ul|ol)\b[^>]*>((?:\s*<li\b[^>]*>' . $lone . '</li>)+)\s*</\1>#is',
 			function ( $links ) use ( $lone, $hint ) {
-				return '<' . $links[1] . '>' . preg_replace( '#<li\b[^>]*>' . $lone . '</li>#is', '<li>$1</li>', $links[2] ) . '</' . $links[1] . '><p>' . $hint . '</p>';
+				return '<' . $links[1] . '>' . preg_replace( '#<li\b[^>]*>' . $lone . '</li>#is', '<li>$1</li>', $links[2] ) . '</' . $links[1] . '>' . ( '' !== $hint ? '<p>' . $hint . '</p>' : '' );
 			},
 			$html
 		);
-		$html = preg_replace( '#<(li|p)\b([^>]*)>' . $lone . '</\1>#is', '<$1$2>$3 ' . $hint . '</$1>', $html );
+		$html = preg_replace( '#<(li|p)\b([^>]*)>' . $lone . '</\1>#is', '<$1$2>$3' . ( '' !== $hint ? ' ' . $hint : '' ) . '</$1>', $html );
 		// WeChat does not open links outside it, so their text stays and the link goes.
 		$html    = preg_replace( '#<a\b[^>]*>(.*?)</a>#is', '$1', $html );
 		$plain   = array();

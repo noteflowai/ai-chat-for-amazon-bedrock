@@ -7025,6 +7025,10 @@ msgstr "WeChat に表示する著者"
 msgid "Email the site when a scheduled draft is ready"
 msgstr "定期の下書きができたらサイトにメールする"
 
+#: admin/trait-ai-chat-bedrock-admin-channels.php:114
+msgid "Leave WeChat's \"Read more\" link empty, for a site readers cannot open; reviews made before the change are made again"
+msgstr "WeChat の「元の記事を読む」リンクを空にします。読者が開けないサイト向けです。変更前に行った審査はやり直しになります"
+
 #: admin/trait-ai-chat-bedrock-admin-channels.php:115
 msgid "Remove the saved AppSecret"
 msgstr "保存した AppSecret を削除する"
@@ -7396,6 +7400,10 @@ msgstr "ここからもう一度送ると、WeChat で加えた変更も含め�
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:1470
 msgid "▶ Watch this lesson's video on the site: tap \"Read more\" at the end."
 msgstr "▶ このレッスンの動画は、末尾の「原文を読む」からサイトでご覧ください。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1540
+msgid "▶ This lesson has a video that WeChat does not show here."
+msgstr "▶ このレッスンには、WeChatではここに表示できない動画があります。"
 
 #: admin/trait-ai-chat-bedrock-admin-channels.php:56
 msgid "AppID, for safe mode and drafts"

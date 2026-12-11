@@ -7014,6 +7014,10 @@ msgstr "微信中显示的作者"
 msgid "Email the site when a scheduled draft is ready"
 msgstr "定时草稿就绪后发邮件给站点"
 
+#: admin/trait-ai-chat-bedrock-admin-channels.php:114
+msgid "Leave WeChat's \"Read more\" link empty, for a site readers cannot open; reviews made before the change are made again"
+msgstr "留空微信的「阅读原文」链接，适用于读者无法打开的站点；更改前已做的审核需重新进行"
+
 #: admin/trait-ai-chat-bedrock-admin-channels.php:115
 msgid "Remove the saved AppSecret"
 msgstr "删除已保存的 AppSecret"
@@ -7385,6 +7389,10 @@ msgstr "在这里再次发送会用当前版本替换草稿，包括您在微信
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:1470
 msgid "▶ Watch this lesson's video on the site: tap \"Read more\" at the end."
 msgstr "▶ 本课视频请点击文末「阅读原文」，在网站观看。"
+
+#: includes/class-ai-chat-bedrock-wechat-drafts.php:1540
+msgid "▶ This lesson has a video that WeChat does not show here."
+msgstr "▶ 本课有一段视频，微信中无法在此显示。"
 
 #: admin/trait-ai-chat-bedrock-admin-channels.php:56
 msgid "AppID, for safe mode and drafts"
