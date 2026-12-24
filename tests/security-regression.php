@@ -106,7 +106,7 @@ check( '' !== $expected_version, 'Plugin header must declare a semantic version.
 check( '' !== $expected_version && false !== strpos( $main, "AI_CHAT_BEDROCK_VERSION', '" . $expected_version . "'" ), 'Runtime version constant must match the plugin header version.' );
 check( '' !== $expected_version && false !== strpos( $readme, 'Stable tag: ' . $expected_version ), 'Readme stable tag must match the plugin header version.' );
 check( '' !== $expected_version && false !== strpos( $readme, '= ' . $expected_version . ' =' ), 'Readme changelog must document the current version.' );
-check( false !== strpos( $readme, 'Tested up to: 7.1' ), 'Tested-up-to metadata must be 7.1.' );
+check( false !== strpos( $readme, 'Tested up to: 7.2' ), 'Tested-up-to metadata must be 7.2.' );
 
 // Every settings control must be reachable by name for assistive technology: the row
 // title is tied to the control with label_for, except for checkboxes that carry their
