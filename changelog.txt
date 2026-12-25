@@ -3,6 +3,10 @@ Full changelog. The readme lists the latest releases only.
 
 == Changelog ==
 
+= 1.74.3 =
+* WeChat drafts can leave the "Read more" address empty, for a site its readers cannot open. With the setting on, no line in the article points back to the site, and an article too long for WeChat is refused before anything is uploaded instead of being cut. Off by default.
+* Tested up to WordPress 7.2.
+
 = 1.74.2 =
 * The WeChat draft read `get-wechat-pick` also returns `last_run`: when and how the last scheduled run ended, with a code for why it made no draft (drafts off, no credentials, schedule off, another run in progress, no pick, or a pick that no longer qualifies). A run that does not go on is recorded beside the last result and never replaces it.
 
