@@ -1509,6 +1509,13 @@ $old_author = $GLOBALS['aicfab_options']['wechat_drafts_author'];
 $GLOBALS['aicfab_options']['wechat_drafts_author'] = '新的公众号署名';
 check_drafts( is_wp_error( $drafts->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'A conversion option change needs renewed review before any API.' );
 $GLOBALS['aicfab_options']['wechat_drafts_author'] = $old_author;
+// "Read more" left empty for a site readers cannot open: the article carries no address, and the review made with the address no longer matches.
+check_drafts( 'https://example.test/?p=1' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], $GLOBALS['aicfab_options'] ) && 'https://example.test/?p=1' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], array( 'wechat_drafts_no_link' => false ) ), 'By default the post is the address behind "Read more".' );
+$GLOBALS['aicfab_options']['wechat_drafts_no_link'] = true;
+check_drafts( '' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], $GLOBALS['aicfab_options'] ), 'With the option the address is empty.' );
+check_drafts( is_wp_error( $drafts->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'Leaving "Read more" empty changes what WeChat receives, so a review made before needs renewing.' );
+unset( $GLOBALS['aicfab_options']['wechat_drafts_no_link'] );
+check_drafts( 'https://example.test/?p=1' === AI_Chat_Bedrock_WeChat_Drafts::source_url( $GLOBALS['aicfab_posts'][1], $GLOBALS['aicfab_options'] ) , 'Without the option the address returns.' );
 update_post_meta( 1, AI_Chat_Bedrock_WeChat_Drafts::VIDEO_META, 'wxv_1234567890' );
 check_drafts( is_wp_error( $drafts->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'A video player choice change invalidates the reviewed version.' );
 delete_post_meta( 1, AI_Chat_Bedrock_WeChat_Drafts::VIDEO_META );
@@ -1779,6 +1786,85 @@ $result = $dispatch->invoke( $server, 'create_wechat_draft', array( 'post_ids' =
 check_drafts( ! is_wp_error( $result ) && 'MCP curated edition' === drafts_sent_body()['articles'][0]['title'] && 'MCP public summary.' === drafts_sent_body()['articles'][0]['digest'], 'Actual MCP edition → independent review → sole writer flow reaches the native draft API with the independent title and excerpt.' );
 unset( $GLOBALS['aicfab_cdn_attachments'] );
 
+$read_more_html = '<p>' . str_repeat( '具身机器人实验。', 140 ) . '</p><ul><li>One</li></ul><img src="attachment:8" alt="Robot">';
+$sentences      = array( 'Read more', 'Tap "Read more"', 'tap "Read more"', 'Watch this lesson' );
+foreach ( array( 'on' => true, 'off' => false ) as $mode => $no_link ) {
+	drafts_reset();
+	drafts_settings( array( 'wechat_drafts_no_link' => $no_link ) );
+	drafts_local_article( 1, array( 'html' => $read_more_html ) );
+	drafts_review( 1 );
+	$drafts = new AI_Chat_Bedrock_WeChat_Drafts();
+	$snap = $drafts->ability_get_review( array( "post_id" => 1 ) );
+	$GLOBALS['aicfab_http'] = array();
+	$add    = $drafts->ability_create( array( 'post_ids' => array( 1 ) ) );
+	$sent   = drafts_sent_body();
+	$json   = is_array( $sent ) ? $sent['articles'][0] : array( 'content' => '', 'content_source_url' => 'none' );
+	check_drafts( ! is_wp_error( $add ) && null !== $sent, 'Fresh review, ' . $mode . ': draft/add is sent.' );
+	if ( $no_link ) {
+		check_drafts( '' === $json['content_source_url'], 'Option on: draft/add carries an empty content_source_url.' );
+		foreach ( $sentences as $needle ) {
+			check_drafts( false === strpos( $json['content'], $needle ), 'Option on: draft/add content has no "' . $needle . '" line.' );
+		}
+		check_drafts( false !== strpos( $json['content'], '具身机器人实验' ), 'Option on: the reviewed text is sent whole.' );
+	} else {
+		check_drafts( 'https://example.test/?p=1' === $json['content_source_url'] && false !== strpos( $json['content'], 'Tap "Read more" for the full article' ), 'Option off: the address and the Read more line are as before.' );
+	}
+	$GLOBALS['aicfab_http'] = array();
+	$upd = $drafts->ability_create( array( 'post_ids' => array( 1 ) ) );
+	$call = null;
+	foreach ( $GLOBALS['aicfab_http'] as $c ) {
+		if ( 'draft/update' === $c['path'] ) {
+			$call = json_decode( $c['body'], true );
+		}
+	}
+	check_drafts( ! is_wp_error( $upd ) && is_array( $call ), 'Fresh review, ' . $mode . ': draft/update is sent.' );
+	if ( is_array( $call ) ) {
+		$art = $call['articles'];
+		check_drafts( $no_link ? ( '' === $art['content_source_url'] && false === strpos( $art['content'], 'Read more' ) ) : ( 'https://example.test/?p=1' === $art['content_source_url'] && false !== strpos( $art['content'], 'Read more' ) ), 'draft/update agrees with draft/add in ' . $mode . ' mode.' );
+	}
+	check_drafts( $no_link ? ( '' === $snap['input']['permalink'] && false === strpos( $snap['input']['article']['content'], 'Read more' ) ) : ( 'https://example.test/?p=1' === $snap['input']['permalink'] && false !== strpos( $snap['input']['article']['content'], 'Read more' ) ), 'The review snapshot shows what is sent (' . $mode . ').' );
+}
+// A post without a stored edition (written by hand): native video fallback and a non-native player, both modes.
+drafts_reset();
+drafts_settings();
+$GLOBALS['aicfab_posts'][1]->post_content = '<p>Intro.</p><figure class="wp-block-video"><video src="x.mp4"></video></figure><p><a href="https://example.test/quiz">Take the quiz</a></p>';
+foreach ( array( 'native' => 'wxv_1234567890', 'other' => '' ) as $kind => $video_id ) {
+	if ( '' !== $video_id ) {
+		update_post_meta( 1, AI_Chat_Bedrock_WeChat_Drafts::VIDEO_META, $video_id );
+	} else {
+		delete_post_meta( 1, AI_Chat_Bedrock_WeChat_Drafts::VIDEO_META );
+	}
+	$off = AI_Chat_Bedrock_WeChat_Drafts::content( $GLOBALS['aicfab_posts'][1], array(), null, static function () { return ''; }, true );
+	$on  = AI_Chat_Bedrock_WeChat_Drafts::content( $GLOBALS['aicfab_posts'][1], array(), null, static function () { return ''; }, false );
+	check_drafts( is_string( $off ) && is_string( $on ) && 3 <= substr_count( $off, 'Read more' ) - ( 'native' === $kind ? 0 : 0 ) && false === strpos( $on, 'Read more' ) && false !== strpos( $on, 'Take the quiz' ), 'Hand-written post, ' . $kind . ' video: no Read more line when it has no address.' );
+}
+// Non-native players and long text without a link.
+check_drafts( false === strpos( AI_Chat_Bedrock_WeChat_Drafts::without_players( '<video src="x.mp4"></video>', '', false ), 'Read more' ) && false !== strpos( AI_Chat_Bedrock_WeChat_Drafts::without_players( '<video src="x.mp4"></video>', '', true ), 'Read more' ), 'A non-native player line names Read more only when it has an address.' );
+check_drafts( false === strpos( AI_Chat_Bedrock_WeChat_Drafts::clean_html( '<p><a href="https://example.test/q">Quiz</a></p>', false ), 'Read more' ) && '<p>Quiz</p>' === AI_Chat_Bedrock_WeChat_Drafts::clean_html( '<p><a href="https://example.test/q">Quiz</a></p>', false ), 'A lone link leaves its text without the hint.' );
+$long = '<p>' . str_repeat( '长', 20000 ) . '</p>';
+$cut  = AI_Chat_Bedrock_WeChat_Drafts::fit( $long, '', false );
+check_drafts( is_wp_error( $cut ) && 'content_too_long' === $cut->get_error_code() && is_string( AI_Chat_Bedrock_WeChat_Drafts::fit( $long, '<p>Read more</p>', true ) ) && is_string( AI_Chat_Bedrock_WeChat_Drafts::fit( '<p>短</p>', '', false ) ), 'Over the limit with no address is refused; with one it is cut as before; a short article passes.' );
+drafts_reset();
+drafts_settings( array( 'wechat_drafts_no_link' => true ) );
+drafts_reset();
+drafts_settings( array( 'wechat_drafts_no_link' => true ) );
+$refused = ( new AI_Chat_Bedrock_WeChat_Drafts() )->ability_set_edition( drafts_edition_input( 1, array( 'html' => $long ) ) );
+$GLOBALS['aicfab_http'] = array();
+check_drafts( is_wp_error( $refused ) && 'content_too_long' === $refused->get_error_code() && array() === $GLOBALS['aicfab_http'] && 'content_too_long' === ( new AI_Chat_Bedrock_WeChat_Drafts() )->ability_get_review( array( 'post_id' => 1 ) )->get_error_code() && is_wp_error( ( new AI_Chat_Bedrock_WeChat_Drafts() )->ability_create( array( 'post_ids' => array( 1 ) ) ) ) && array() === $GLOBALS['aicfab_http'], 'An oversized edition with the option on cannot be reviewed or sent; no call goes to WeChat.' );
+
+// A manual creation of an oversized article with the address left empty: refused before the cover or any image is uploaded.
+drafts_reset();
+drafts_settings( array( 'wechat_drafts_no_link' => true ) );
+$GLOBALS['aicfab_posts'][1]->post_content = '<p>' . str_repeat( '长', 20000 ) . '</p><img src="https://example.test/wp-content/uploads/2026/10/robot.jpg">';
+$manual = AI_Chat_Bedrock_WeChat_Drafts::create( array( 1 ), null, 'manual' );
+$wrote  = array_intersect( drafts_paths(), array( 'material/add_material', 'media/uploadimg', 'draft/add', 'draft/update' ) );
+check_drafts( is_wp_error( $manual ) && array() === $wrote, 'Manual creation of an oversized no-link article uploads no cover or image and writes no draft.' );
+drafts_settings();
+drafts_reset();
+drafts_settings();
+$GLOBALS['aicfab_posts'][1]->post_content = '<p>' . str_repeat( '长', 20000 ) . '</p>';
+$linked = AI_Chat_Bedrock_WeChat_Drafts::create( array( 1 ), null, 'manual' );
+check_drafts( ! is_wp_error( $linked ) && in_array( 'draft/add', drafts_paths(), true ), 'With the address, the same oversized article is still cut and sent as before.' );
 array_map( 'unlink', glob( $aicfab_uploads . '/2026/10/*' ) );
 @rmdir( $aicfab_uploads . '/2026/10' );
 @rmdir( $aicfab_uploads . '/2026' );
@@ -1802,6 +1888,8 @@ if ( null === $aicfab_saved_meta ) {
 } else {
 	$GLOBALS['aicfab_meta'][ 990 ] = $aicfab_saved_meta;
 }
+
+// --- "Read more" left empty: what WeChat actually receives, in both modes -----------------------
 
 if ( $failures ) {
 	echo "FAIL:\n - " . implode( "\n - ", $failures ) . "\n";

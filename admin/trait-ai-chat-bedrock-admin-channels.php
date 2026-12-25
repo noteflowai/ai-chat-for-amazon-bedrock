@@ -111,6 +111,7 @@ trait AI_Chat_Bedrock_Admin_Channels {
 		echo '<label for="aicfab_field_wechat_drafts_author">' . esc_html__( 'Author shown in WeChat', 'ai-chat-for-amazon-bedrock' ) . '</label> <input type="text" id="aicfab_field_wechat_drafts_author" class="regular-text" maxlength="16" name="ai_chat_bedrock_settings[wechat_drafts_author]" value="' . esc_attr( AI_Chat_Bedrock_WeChat_Drafts::author( $options ) ) . '"><br>';
 		echo '<label><input type="checkbox" name="ai_chat_bedrock_settings[wechat_drafts_notify]" value="1" ' . checked( ! empty( $options['wechat_drafts_notify'] ), true, false ) . '> ' . esc_html__( 'Email the site when a scheduled draft is ready', 'ai-chat-for-amazon-bedrock' ) . '</label><br>';
 		echo '<label><input type="checkbox" name="ai_chat_bedrock_settings[wechat_drafts_sync]" value="1" ' . checked( ! empty( $options['wechat_drafts_sync'] ), true, false ) . '> ' . esc_html__( 'On each scheduled run, update drafts whose post changed since it was sent, unless they were edited, published or deleted in WeChat; with emails on, you are told of edited ones', 'ai-chat-for-amazon-bedrock' ) . '</label>';
+		echo '<label><input type="checkbox" name="ai_chat_bedrock_settings[wechat_drafts_no_link]" value="1" ' . checked( ! empty( $options['wechat_drafts_no_link'] ), true, false ) . '> ' . esc_html__( 'Leave WeChat\'s "Read more" link empty, for a site readers cannot open; reviews made before the change are made again', 'ai-chat-for-amazon-bedrock' ) . '</label><br>';
 		if ( '' !== AI_Chat_Bedrock_WeChat_Drafts::app_secret( $options ) ) {
 			echo '<br><label><input type="checkbox" name="ai_chat_bedrock_settings[wechat_drafts_clear]" value="1"> ' . esc_html__( 'Remove the saved AppSecret', 'ai-chat-for-amazon-bedrock' ) . '</label>';
 		}
@@ -314,6 +315,7 @@ trait AI_Chat_Bedrock_Admin_Channels {
 		$output['wechat_drafts_enabled']  = ! empty( $input['wechat_drafts_enabled'] );
 		$output['wechat_drafts_notify']   = ! empty( $input['wechat_drafts_notify'] );
 		$output['wechat_drafts_sync']     = ! empty( $input['wechat_drafts_sync'] );
+		$output['wechat_drafts_no_link']  = ! empty( $input['wechat_drafts_no_link'] );
 		$output['wechat_drafts_schedule'] = AI_Chat_Bedrock_WeChat_Drafts::schedule( array( 'wechat_drafts_schedule' => isset( $input['wechat_drafts_schedule'] ) ? (string) $input['wechat_drafts_schedule'] : 'off' ) );
 		$output['wechat_drafts_count']    = AI_Chat_Bedrock_WeChat_Drafts::count( array( 'wechat_drafts_count' => isset( $input['wechat_drafts_count'] ) ? $input['wechat_drafts_count'] : 0 ) );
 		$output['wechat_drafts_category'] = isset( $input['wechat_drafts_category'] ) ? absint( $input['wechat_drafts_category'] ) : 0;
