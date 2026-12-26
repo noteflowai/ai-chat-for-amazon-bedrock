@@ -3,7 +3,7 @@ Contributors: glay, glayguo
 Tags: ai chatbot, ai, connector, woocommerce, mcp
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.74.3
+Stable tag: 1.74.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -439,6 +439,9 @@ what a good answer says.
 
 == Changelog ==
 
+= 1.74.4 =
+* When Amazon Bedrock answers HTTP 408 (request timeout), for example on the guardrail check, the error now says the request timed out and should be retried, with shorter text if it keeps happening. It used to point to the permissions list on the Diagnostics screen. Every other error message is unchanged, and a 408 is still not retried on the fallback model.
+
 = 1.74.3 =
 * WeChat drafts can leave the "Read more" address empty, for a site its readers cannot open. With the setting on, no line in the article points back to the site, and an article too long for WeChat is refused before anything is uploaded instead of being cut. Off by default.
 * Tested up to WordPress 7.2.
@@ -477,6 +480,9 @@ what a good answer says.
 * A WeChat editorial review now binds what readers get, the exact article the writer would send with its title, excerpt, cover and image bytes, and no longer the plugin's code files. An update that changes nothing a reader sees keeps the review; one that changes the output still asks for a fresh review. Reviews recorded before this version need one fresh review.
 
 == Upgrade Notice ==
+
+= 1.74.4 =
+A Bedrock request timeout (HTTP 408) now gets retry advice instead of a permissions hint. Settings and stored data are unchanged.
 
 = 1.74.3 =
 WeChat drafts can leave the "Read more" address empty. Off by default; drafts are unchanged until you turn it on.

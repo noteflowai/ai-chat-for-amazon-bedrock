@@ -163,6 +163,18 @@ class AI_Chat_Bedrock_Bedrock_Errors {
 			);
 		}
 
+		/*
+		 * HTTP 408 is a request timeout (RFC 9110, section 15.5.9). With no body rule matched it
+		 * fell through to the unknown branch, which sent the operator to the permissions list.
+		 * The advice names no model, because the guardrail check reaches here and calls none.
+		 */
+		if ( 408 === $status ) {
+			return array(
+				'kind'    => 'request_timeout',
+				'message' => __( 'The request to Amazon Bedrock timed out before it finished. Retry it. If timeouts keep happening, send shorter text.', 'ai-chat-for-amazon-bedrock' ),
+			);
+		}
+
 		if ( 403 === $status || 401 === $status ) {
 			return array(
 				'kind'    => 'forbidden',
