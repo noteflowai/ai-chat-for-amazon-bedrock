@@ -109,7 +109,7 @@ The Installation tab has the details, and the FAQ covers every feature with its 
 
 == Installation ==
 
-Amazon Bedrock has no model access page to visit: it turns a model on for the AWS account the first time the model is called. For Claude and other third-party models, make that first call yourself before the site does: open the model once in the Amazon Bedrock console playground, in the Region you will use, signed in as an administrator. That first use subscribes through AWS Marketplace, which needs a valid payment method and Marketplace permissions the site should not have, and older Claude models ask for a short use case form once per account.
+In the commercial AWS Regions there is no model access page to visit: Bedrock turns most models on for the AWS account at their first call. (AWS GovCloud (US) still has a Model access page.) For Claude and other models sold through AWS Marketplace, make that first call yourself before the site does: as an administrator, open the model in the Amazon Bedrock console playground, in the Region you will use, and send it one message. That first call subscribes through AWS Marketplace, which needs a valid payment method and Marketplace permissions the site should not have. Claude models earlier than Claude Opus 4.7 also ask for a short use case form once per account.
 
 Then give the site an identity that can invoke only the models it needs. Do not grant broad AWS administrator permissions to a WordPress site.
 
