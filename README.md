@@ -56,7 +56,7 @@ truth, including the tests and tooling that never reach SVN.
 
 - PHP 7.4 or newer, matching the plugin header
 - WordPress 6.4 or newer
-- An AWS account with Amazon Bedrock model access for anything that calls a model
+- An AWS account that can use Amazon Bedrock for anything that calls a model (most models are turned on at their first call; see the Installation section of `readme.txt`)
 - `python3`, `curl` and `bash` for the release tooling
 - For `phpcs`: a PHP with the tokenizer, xmlwriter and SimpleXML extensions
 

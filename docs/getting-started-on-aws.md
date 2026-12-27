@@ -16,7 +16,7 @@ In WordPress, open **Plugins > Add New**, search for **Amazon Bedrock**, then in
 
 ## 2. Choose a Region and a model
 
-Open **AI Chat Bedrock > Settings**, choose the AWS Region, such as Asia Pacific (Tokyo), and pick a model. Enable access to that model in the same Region in the Amazon Bedrock console if your account requires it.
+Open **AI Chat Bedrock > Settings**, choose the AWS Region, such as Asia Pacific (Tokyo), and pick a model. In commercial Regions there is no model access page: Bedrock turns most models on at their first call. For Claude and other models sold through AWS Marketplace, open the model in the Amazon Bedrock console playground in that Region as an administrator and send it one message before the site calls it; that first call needs AWS Marketplace permissions and a valid payment method, and Claude models earlier than Claude Opus 4.7 ask for a use case form once per account.
 
 ## 3. Connect to Bedrock
 
