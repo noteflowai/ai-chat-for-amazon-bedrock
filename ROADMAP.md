@@ -1,8 +1,15 @@
 # AI Chatbot & Agents for Amazon Bedrock roadmap
 
-Updated: 2026-09-29 · Owner: NoteFlowAI maintainer · Review: weekly; monthly operator-value review.
+Updated: 2026-12-28 · Owner: NoteFlowAI maintainer · Review: weekly; monthly operator-value review.
 
 Proposed priorities, with acceptance gates rather than promised release dates.
+
+## Status 2026-12-28
+
+- Latest release: 1.74.3. WordPress.org reports fewer than 10 active installs, 1 rating and no support threads.
+- Setup text in `readme.txt` now says how a Bedrock model is first turned on (#74, #75). The messages inside the plugin still say to open the model "once" in the playground, which by itself turns nothing on.
+
+**Next quarter:** WP-01. First correct those in-plugin messages and their translations (open the model and send it one message), then observe first setup on a clean site. No new provider or channel breadth until a first grounded answer has been observed for someone else.
 
 ## User and outcome
 
