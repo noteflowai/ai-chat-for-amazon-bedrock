@@ -231,7 +231,7 @@ class AI_Chat_Bedrock_Setup_Steps {
 				'label' => __( 'Choose a region and model', 'ai-chat-for-amazon-bedrock' ),
 				'help'  => $chosen
 					? $region_name . ' · ' . $model
-					: __( 'Select a region and a model. If the model is new to the AWS account, open it once in the Amazon Bedrock console playground first.', 'ai-chat-for-amazon-bedrock' ),
+					: __( 'Select a region and a model. If the model is new to the AWS account, open it in the Amazon Bedrock console playground and send it one message first.', 'ai-chat-for-amazon-bedrock' ),
 				'url'   => $settings,
 			),
 			array(

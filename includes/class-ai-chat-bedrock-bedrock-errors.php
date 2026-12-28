@@ -140,7 +140,7 @@ class AI_Chat_Bedrock_Bedrock_Errors {
 			return array(
 				'kind'    => 'marketplace_first_use',
 				'message' => AI_Chat_Bedrock_Translation::sentences(
-					__( 'This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model once in the Amazon Bedrock console playground, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow.', 'ai-chat-for-amazon-bedrock' ),
+					__( 'This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model in the Amazon Bedrock console playground and send it one message, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow.', 'ai-chat-for-amazon-bedrock' ),
 					self::credential_note( $credentials )
 				),
 			);
@@ -151,7 +151,7 @@ class AI_Chat_Bedrock_Bedrock_Errors {
 		if ( false !== strpos( $haystack, "don't have access to the model" ) || false !== strpos( $haystack, 'do not have access to the model' ) ) {
 			return array(
 				'kind'    => 'model_access_missing',
-				'message' => __( 'This AWS account does not have access to the model yet. Open the model once in the Amazon Bedrock console playground, in this region, which turns it on or says what is missing.', 'ai-chat-for-amazon-bedrock' ),
+				'message' => __( 'This AWS account does not have access to the model yet. Open the model in the Amazon Bedrock console playground, in this region, and send it one message, which turns it on or says what is missing.', 'ai-chat-for-amazon-bedrock' ),
 			);
 		}
 
@@ -167,7 +167,7 @@ class AI_Chat_Bedrock_Bedrock_Errors {
 			return array(
 				'kind'    => 'forbidden',
 				'message' => AI_Chat_Bedrock_Translation::sentences(
-					__( 'Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and open the model once in the Amazon Bedrock console playground in this region to confirm the account can use it.', 'ai-chat-for-amazon-bedrock' ),
+					__( 'Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and send the model one message in the Amazon Bedrock console playground in this region to confirm the account can use it.', 'ai-chat-for-amazon-bedrock' ),
 					self::credential_note( $credentials )
 				),
 			);

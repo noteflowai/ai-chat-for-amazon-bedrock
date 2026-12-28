@@ -85,7 +85,7 @@ $tones           = array(
 		<span id="aicfab-copy-iam-status" role="status"></span>
 	</p>
 	<p class="description">
-		<?php esc_html_e( 'Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model once in the Amazon Bedrock console playground, signed in as an administrator, in the region above. Anthropic models also ask for a one-time use case form there.', 'ai-chat-for-amazon-bedrock' ); ?>
+		<?php esc_html_e( 'Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model in the Amazon Bedrock console playground, signed in as an administrator, in the region above, and send it one message. Claude models earlier than Claude Opus 4.7 also ask for a one-time use case form there.', 'ai-chat-for-amazon-bedrock' ); ?>
 	</p>
 
 	<h2><?php esc_html_e( 'Common fixes', 'ai-chat-for-amazon-bedrock' ); ?></h2>

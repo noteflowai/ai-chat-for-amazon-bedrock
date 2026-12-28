@@ -6081,8 +6081,8 @@ msgid "From"
 msgstr "差出人"
 
 #: admin/partials/ai-chat-bedrock-admin-diagnostics.php:88
-msgid "Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model once in the Amazon Bedrock console playground, signed in as an administrator, in the region above. Anthropic models also ask for a one-time use case form there."
-msgstr "Amazon Bedrock は、モデルが初めて呼び出されたときにその AWS アカウントでモデルを有効にします。多くのサードパーティモデルでは、この最初の呼び出しで AWS Marketplace を通じてサブスクライブしますが、サイトに必要なのは一度だけなので、このポリシーでは許可していません。いちばん簡単なのは、管理者としてサインインし、上記のリージョンで Amazon Bedrock コンソールのプレイグラウンドからモデルを一度開くことです。Anthropic のモデルでは、そこで一度だけのユースケースフォームも求められます。"
+msgid "Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model in the Amazon Bedrock console playground, signed in as an administrator, in the region above, and send it one message. Claude models earlier than Claude Opus 4.7 also ask for a one-time use case form there."
+msgstr "Amazon Bedrock は、モデルが初めて呼び出されたときにその AWS アカウントでモデルを有効にします。多くのサードパーティモデルでは、この最初の呼び出しで AWS Marketplace を通じてサブスクライブしますが、サイトに必要なのは一度だけなので、このポリシーでは許可していません。いちばん簡単なのは、管理者としてサインインし、上記のリージョンで Amazon Bedrock コンソールのプレイグラウンドでモデルを開き、メッセージを 1 件送ることです。Claude Opus 4.7 より前の Claude モデルでは、そこで一度だけのユースケースフォームも求められます。"
 
 #: admin/partials/ai-chat-bedrock-admin-diagnostics.php:94
 msgid "ValidationException or model not found: confirm the region offers the model and whether a cross-region inference profile ID is required."
@@ -6097,16 +6097,16 @@ msgid "The AWS account has no valid payment method for AWS Marketplace, through 
 msgstr "この AWS アカウントには AWS Marketplace で使える有効な支払い方法がありません。ほとんどのサードパーティモデルは AWS Marketplace を通じて販売されています。AWS Billing コンソールで支払い方法を追加するか、支払い方法が不要な Amazon Nova のモデルを選んでください。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:143
-msgid "This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model once in the Amazon Bedrock console playground, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow."
-msgstr "この AWS アカウントではこのモデルがまだ使われておらず、最初の利用時に AWS Marketplace を通じてサブスクライブする必要がありますが、この AWS ID にはその権限がありません。管理者に Amazon Bedrock コンソールのプレイグラウンドでモデルを一度開いてもらうか、1回のリクエストのために aws-marketplace:Subscribe、aws-marketplace:Unsubscribe、aws-marketplace:ViewSubscriptions を許可してください。使えるようになるまで最大15分かかることがあります。"
+msgid "This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model in the Amazon Bedrock console playground and send it one message, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow."
+msgstr "この AWS アカウントではこのモデルがまだ使われておらず、最初の利用時に AWS Marketplace を通じてサブスクライブする必要がありますが、この AWS ID にはその権限がありません。管理者に Amazon Bedrock コンソールのプレイグラウンドでモデルを開いてメッセージを 1 件送ってもらうか、1回のリクエストのために aws-marketplace:Subscribe、aws-marketplace:Unsubscribe、aws-marketplace:ViewSubscriptions を許可してください。使えるようになるまで最大15分かかることがあります。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:154
-msgid "This AWS account does not have access to the model yet. Open the model once in the Amazon Bedrock console playground, in this region, which turns it on or says what is missing."
-msgstr "この AWS アカウントはまだこのモデルを使えません。このリージョンの Amazon Bedrock コンソールのプレイグラウンドでモデルを一度開いてください。モデルが有効になるか、何が足りないかが表示されます。"
+msgid "This AWS account does not have access to the model yet. Open the model in the Amazon Bedrock console playground, in this region, and send it one message, which turns it on or says what is missing."
+msgstr "この AWS アカウントはまだこのモデルを使えません。このリージョンの Amazon Bedrock コンソールのプレイグラウンドでモデルを開き、メッセージを 1 件送ってください。モデルが有効になるか、何が足りないかが表示されます。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:170
-msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and open the model once in the Amazon Bedrock console playground in this region to confirm the account can use it."
-msgstr "Amazon Bedrock がリクエストを拒否しました。「診断」画面で生成された IAM ポリシーをアタッチし、このリージョンの Amazon Bedrock コンソールのプレイグラウンドでモデルを一度開いて、アカウントで使えることを確認してください。"
+msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and send the model one message in the Amazon Bedrock console playground in this region to confirm the account can use it."
+msgstr "Amazon Bedrock がリクエストを拒否しました。「診断」画面で生成された IAM ポリシーをアタッチし、このリージョンの Amazon Bedrock コンソールのプレイグラウンドでモデルにメッセージを 1 件送り、アカウントで使えることを確認してください。"
 
 #: includes/class-ai-chat-bedrock-diagnostics.php:174
 msgid "The selected model was not returned by the region catalog. Confirm the region offers it and whether an inference profile ID is required."
@@ -6126,8 +6126,8 @@ msgid "Ask us"
 msgstr "お問い合わせ"
 
 #: includes/class-ai-chat-bedrock-setup-steps.php:234
-msgid "Select a region and a model. If the model is new to the AWS account, open it once in the Amazon Bedrock console playground first."
-msgstr "リージョンとモデルを選びます。この AWS アカウントで初めて使うモデルなら、先に Amazon Bedrock コンソールのプレイグラウンドで一度開いてください。"
+msgid "Select a region and a model. If the model is new to the AWS account, open it in the Amazon Bedrock console playground and send it one message first."
+msgstr "リージョンとモデルを選びます。この AWS アカウントで初めて使うモデルなら、先に Amazon Bedrock コンソールのプレイグラウンドで開き、メッセージを 1 件送ってください。"
 
 #: includes/class-ai-chat-bedrock-setup-steps.php:268
 msgid "Opens a draft page with the chat on it, ready to publish. Or add the Amazon Bedrock Chat block to any page, use the [ai_chat_bedrock] shortcode, or switch on the floating button."

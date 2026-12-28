@@ -2002,7 +2002,7 @@ msgid "Copy policy"
 msgstr ""
 
 #: admin/partials/ai-chat-bedrock-admin-diagnostics.php:88
-msgid "Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model once in the Amazon Bedrock console playground, signed in as an administrator, in the region above. Anthropic models also ask for a one-time use case form there."
+msgid "Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model in the Amazon Bedrock console playground, signed in as an administrator, in the region above, and send it one message. Claude models earlier than Claude Opus 4.7 also ask for a one-time use case form there."
 msgstr ""
 
 #: admin/partials/ai-chat-bedrock-admin-diagnostics.php:91
@@ -4270,15 +4270,15 @@ msgid "The AWS account has no valid payment method for AWS Marketplace, through 
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:143
-msgid "This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model once in the Amazon Bedrock console playground, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow."
+msgid "This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model in the Amazon Bedrock console playground and send it one message, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow."
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:154
-msgid "This AWS account does not have access to the model yet. Open the model once in the Amazon Bedrock console playground, in this region, which turns it on or says what is missing."
+msgid "This AWS account does not have access to the model yet. Open the model in the Amazon Bedrock console playground, in this region, and send it one message, which turns it on or says what is missing."
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:170
-msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and open the model once in the Amazon Bedrock console playground in this region to confirm the account can use it."
+msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and send the model one message in the Amazon Bedrock console playground in this region to confirm the account can use it."
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:179
@@ -6353,7 +6353,7 @@ msgid "Choose a region and model"
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-setup-steps.php:234
-msgid "Select a region and a model. If the model is new to the AWS account, open it once in the Amazon Bedrock console playground first."
+msgid "Select a region and a model. If the model is new to the AWS account, open it in the Amazon Bedrock console playground and send it one message first."
 msgstr ""
 
 #: includes/class-ai-chat-bedrock-setup-steps.php:239
