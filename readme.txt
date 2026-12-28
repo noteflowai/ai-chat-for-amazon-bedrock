@@ -195,7 +195,7 @@ Directly after its Total line, `wp ai-chat-bedrock usage` also says when Bedrock
 
 = Why do I receive AccessDeniedException or a model access error? =
 
-In the commercial AWS Regions there is no Model access page: most models are turned on for the AWS account the first time they are called. That first call fails when the identity may not subscribe through AWS Marketplace, when the account has no payment method, or, for Anthropic models, before the one-time use case form is submitted. Opening the model in the Bedrock console playground as an administrator and sending it one message settles all three, and the chat's error names which one it was. Otherwise, check the model ID, whether it needs an inference profile ID, and that the identity can call `bedrock:InvokeModel` on it.
+In the commercial AWS Regions there is no Model access page: most models are turned on for the AWS account the first time they are called. That first call fails when the identity may not subscribe through AWS Marketplace, when the account has no valid payment method, or, for Claude models earlier than Claude Opus 4.7, before the one-time use case form is submitted. Add the payment method, then open the model in the Bedrock console playground as an administrator, complete the form if asked, and send it one message; the chat's error names which of these it was. Otherwise, check the model ID, whether it needs an inference profile ID, and that the identity can call `bedrock:InvokeModel` on it.
 
 = Does the chat work on a multilingual site? =
 
