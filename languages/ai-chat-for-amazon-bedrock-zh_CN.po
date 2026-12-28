@@ -6073,8 +6073,8 @@ msgid "From"
 msgstr "来自"
 
 #: admin/partials/ai-chat-bedrock-admin-diagnostics.php:88
-msgid "Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model once in the Amazon Bedrock console playground, signed in as an administrator, in the region above. Anthropic models also ask for a one-time use case form there."
-msgstr "Amazon Bedrock 会在某个模型第一次被调用时为该 AWS 账户开启它。对大多数第三方模型来说，这第一次调用会通过 AWS Marketplace 订阅该模型，而此策略并不允许这样做，因为站点只需要做一次。最简单的办法是以管理员身份登录，在上面的区域中于 Amazon Bedrock 控制台的操作台（playground）里打开该模型一次。Anthropic 模型还会在那里要求填写一次性的用例表单。"
+msgid "Amazon Bedrock turns a model on for the AWS account the first time it is called. That first call subscribes to most third-party models through AWS Marketplace, which this policy does not allow, since the site needs it only once. The simplest way through is to open the model in the Amazon Bedrock console playground, signed in as an administrator, in the region above, and send it one message. Claude models earlier than Claude Opus 4.7 also ask for a one-time use case form there."
+msgstr "Amazon Bedrock 会在某个模型第一次被调用时为该 AWS 账户开启它。对大多数第三方模型来说，这第一次调用会通过 AWS Marketplace 订阅该模型，而此策略并不允许这样做，因为站点只需要做一次。最简单的办法是以管理员身份登录，在上面的区域中于 Amazon Bedrock 控制台的操作台（playground）里打开该模型并发送一条消息。Claude Opus 4.7 之前的 Claude 模型还会在那里要求填写一次性的用例表单。"
 
 #: admin/partials/ai-chat-bedrock-admin-diagnostics.php:94
 msgid "ValidationException or model not found: confirm the region offers the model and whether a cross-region inference profile ID is required."
@@ -6089,16 +6089,16 @@ msgid "The AWS account has no valid payment method for AWS Marketplace, through 
 msgstr "该 AWS 账户没有可用于 AWS Marketplace 的有效付款方式，而大多数第三方模型都是通过它销售的。请在 AWS Billing 控制台中添加付款方式，或选择不需要它的 Amazon Nova 模型。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:143
-msgid "This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model once in the Amazon Bedrock console playground, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow."
-msgstr "此 AWS 账户以前没有使用过这个模型，第一次使用时需要通过 AWS Marketplace 订阅它，而当前的 AWS 身份无权这样做。请让管理员在 Amazon Bedrock 控制台的操作台（playground）中打开该模型一次，或者为一次请求允许 aws-marketplace:Subscribe、aws-marketplace:Unsubscribe 和 aws-marketplace:ViewSubscriptions。开通可能需要最多 15 分钟。"
+msgid "This model has not been used in the AWS account before, and the first use has to subscribe to it through AWS Marketplace, which this AWS identity may not do. Have an administrator open the model in the Amazon Bedrock console playground and send it one message, or allow aws-marketplace:Subscribe, aws-marketplace:Unsubscribe and aws-marketplace:ViewSubscriptions for one request. Access can take up to 15 minutes to follow."
+msgstr "此 AWS 账户以前没有使用过这个模型，第一次使用时需要通过 AWS Marketplace 订阅它，而当前的 AWS 身份无权这样做。请让管理员在 Amazon Bedrock 控制台的操作台（playground）中打开该模型并发送一条消息，或者为一次请求允许 aws-marketplace:Subscribe、aws-marketplace:Unsubscribe 和 aws-marketplace:ViewSubscriptions。开通可能需要最多 15 分钟。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:154
-msgid "This AWS account does not have access to the model yet. Open the model once in the Amazon Bedrock console playground, in this region, which turns it on or says what is missing."
-msgstr "此 AWS 账户还不能使用该模型。请在此区域的 Amazon Bedrock 控制台操作台（playground）中打开该模型一次，这会开启它，或者告诉您缺少什么。"
+msgid "This AWS account does not have access to the model yet. Open the model in the Amazon Bedrock console playground, in this region, and send it one message, which turns it on or says what is missing."
+msgstr "此 AWS 账户还不能使用该模型。请在此区域的 Amazon Bedrock 控制台操作台（playground）中打开该模型并发送一条消息，这会开启它，或者告诉您缺少什么。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:170
-msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and open the model once in the Amazon Bedrock console playground in this region to confirm the account can use it."
-msgstr "Amazon Bedrock 拒绝了该请求。请附加「诊断」页面生成的 IAM 策略，并在此区域的 Amazon Bedrock 控制台操作台（playground）中打开该模型一次，确认账户可以使用它。"
+msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and send the model one message in the Amazon Bedrock console playground in this region to confirm the account can use it."
+msgstr "Amazon Bedrock 拒绝了该请求。请附加「诊断」页面生成的 IAM 策略，并在此区域的 Amazon Bedrock 控制台操作台（playground）中向该模型发送一条消息，确认账户可以使用它。"
 
 #: includes/class-ai-chat-bedrock-diagnostics.php:174
 msgid "The selected model was not returned by the region catalog. Confirm the region offers it and whether an inference profile ID is required."
@@ -6118,8 +6118,8 @@ msgid "Ask us"
 msgstr "向我们提问"
 
 #: includes/class-ai-chat-bedrock-setup-steps.php:234
-msgid "Select a region and a model. If the model is new to the AWS account, open it once in the Amazon Bedrock console playground first."
-msgstr "选择区域和模型。如果此 AWS 账户之前没用过该模型，请先在 Amazon Bedrock 控制台的操作台（playground）中打开它一次。"
+msgid "Select a region and a model. If the model is new to the AWS account, open it in the Amazon Bedrock console playground and send it one message first."
+msgstr "选择区域和模型。如果此 AWS 账户之前没用过该模型，请先在 Amazon Bedrock 控制台的操作台（playground）中打开它并发送一条消息。"
 
 #: includes/class-ai-chat-bedrock-setup-steps.php:268
 msgid "Opens a draft page with the chat on it, ready to publish. Or add the Amazon Bedrock Chat block to any page, use the [ai_chat_bedrock] shortcode, or switch on the floating button."
