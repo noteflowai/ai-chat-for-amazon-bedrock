@@ -51,8 +51,9 @@ class AI_Chat_Bedrock_Bedrock_Errors {
 		// Observed with a wrong guardrail: ValidationException, either "The provided guardrail
 		// identifier is invalid." or "The guardrail identifier or version provided in the
 		// request does not exist." Bedrock fails closed, so every request stops until it is
-		// corrected, and the generic advice pointed at IAM instead.
-		if ( false !== strpos( $haystack, 'guardrail' ) ) {
+		// corrected, and the generic advice pointed at IAM instead. An IAM denial also names
+		// the guardrail (bedrock:ApplyGuardrail and its ARN), and is left to the IAM branch.
+		if ( false !== strpos( $haystack, 'guardrail' ) && false === strpos( $haystack, 'is not authorized to perform' ) ) {
 			return array(
 				'kind'    => 'guardrail_invalid',
 				'message' => __( 'The configured guardrail was rejected, so Amazon Bedrock refused the request. Check the guardrail ID and version on the settings screen; the Diagnostics screen reports whether it exists.', 'ai-chat-for-amazon-bedrock' ),
