@@ -6105,6 +6105,10 @@ msgid "This AWS account does not have access to the model yet. Open the model in
 msgstr "この AWS アカウントはまだこのモデルを使えません。このリージョンの Amazon Bedrock コンソールのプレイグラウンドでモデルを開き、メッセージを 1 件送ってください。モデルが有効になるか、何が足りないかが表示されます。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:170
+msgid "AWS did not accept the credentials, so the request did not reach the model. Check that the access key, secret access key and session token, or the Amazon Bedrock API key, are complete, current and not revoked."
+msgstr "AWS が認証情報を受け付けなかったため、リクエストはモデルに届きませんでした。アクセスキー、シークレットアクセスキー、セッショントークン、または Amazon Bedrock API キーが完全で、有効期限内であり、取り消されていないことを確認してください。"
+
+#: includes/class-ai-chat-bedrock-bedrock-errors.php:170
 msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and send the model one message in the Amazon Bedrock console playground in this region to confirm the account can use it."
 msgstr "Amazon Bedrock がリクエストを拒否しました。「診断」画面で生成された IAM ポリシーをアタッチし、このリージョンの Amazon Bedrock コンソールのプレイグラウンドでモデルにメッセージを 1 件送り、アカウントで使えることを確認してください。"
 

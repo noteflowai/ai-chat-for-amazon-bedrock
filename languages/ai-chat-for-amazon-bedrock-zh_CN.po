@@ -6097,6 +6097,10 @@ msgid "This AWS account does not have access to the model yet. Open the model in
 msgstr "此 AWS 账户还不能使用该模型。请在此区域的 Amazon Bedrock 控制台操作台（playground）中打开该模型并发送一条消息，这会开启它，或者告诉您缺少什么。"
 
 #: includes/class-ai-chat-bedrock-bedrock-errors.php:170
+msgid "AWS did not accept the credentials, so the request did not reach the model. Check that the access key, secret access key and session token, or the Amazon Bedrock API key, are complete, current and not revoked."
+msgstr "AWS 不接受所用的凭证，因此请求没有到达模型。请检查访问密钥、秘密访问密钥和会话令牌，或 Amazon Bedrock API 密钥，是否完整、仍然有效且未被吊销。"
+
+#: includes/class-ai-chat-bedrock-bedrock-errors.php:170
 msgid "Amazon Bedrock refused the request. Attach the generated IAM policy from the Diagnostics screen, and send the model one message in the Amazon Bedrock console playground in this region to confirm the account can use it."
 msgstr "Amazon Bedrock 拒绝了该请求。请附加「诊断」页面生成的 IAM 策略，并在此区域的 Amazon Bedrock 控制台操作台（playground）中向该模型发送一条消息，确认账户可以使用它。"
 
