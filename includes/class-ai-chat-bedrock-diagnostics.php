@@ -339,7 +339,28 @@ class AI_Chat_Bedrock_Diagnostics {
 			);
 		}
 
-		return $this->result( 'knowledge_base', $label, 'pass', __( 'The knowledge base answered a test query.', 'ai-chat-for-amazon-bedrock' ) );
+		// A 2xx answer without a result list is not a retrieval result.
+		if ( ! isset( $result['retrievalResults'] ) || ! is_array( $result['retrievalResults'] ) ) {
+			return $this->result(
+				'knowledge_base',
+				$label,
+				'fail',
+				sprintf(
+					/* translators: %s: reason the knowledge base could not be queried. */
+					__( 'The knowledge base could not be queried: %s', 'ai-chat-for-amazon-bedrock' ),
+					__( 'The knowledge base returned an invalid response.', 'ai-chat-for-amazon-bedrock' )
+				)
+			);
+		}
+
+		// The chat can use only passages with text, so only those count.
+		foreach ( $result['retrievalResults'] as $item ) {
+			if ( isset( $item['content']['text'] ) && is_string( $item['content']['text'] ) && '' !== trim( $item['content']['text'] ) ) {
+				return $this->result( 'knowledge_base', $label, 'pass', __( 'The knowledge base answered a test query.', 'ai-chat-for-amazon-bedrock' ) );
+			}
+		}
+
+		return $this->result( 'knowledge_base', $label, 'warn', __( 'The knowledge base could be queried, but it returned no text passages for a test query. In the Amazon Bedrock console, check that a data source is added and has been synced, then run Diagnostics again.', 'ai-chat-for-amazon-bedrock' ) );
 	}
 
 	/**

@@ -3,7 +3,7 @@ Contributors: glay, glayguo
 Tags: ai chatbot, ai, connector, woocommerce, mcp
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.74.4
+Stable tag: 1.74.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -441,6 +441,9 @@ what a good answer says.
 
 == Changelog ==
 
+= 1.74.5 =
+* The Knowledge base row on the Diagnostics screen now warns when a test query returns no text passages, and asks you to check in the Amazon Bedrock console that a data source is added and synced, then run Diagnostics again. A response without a result list is shown as a failure. Before, both passed.
+
 = 1.74.4 =
 * When AWS refuses the guardrail permission (bedrock:ApplyGuardrail), the error now names the refused action and the credentials used, instead of saying to check the guardrail ID and version. Attach the generated IAM policy from the Diagnostics screen. A wrong or missing guardrail still gets the guardrail advice.
 
@@ -482,6 +485,9 @@ what a good answer says.
 * A WeChat editorial review now binds what readers get, the exact article the writer would send with its title, excerpt, cover and image bytes, and no longer the plugin's code files. An update that changes nothing a reader sees keeps the review; one that changes the output still asks for a fresh review. Reviews recorded before this version need one fresh review.
 
 == Upgrade Notice ==
+
+= 1.74.5 =
+Diagnostics now warns when the knowledge base test query returns no text passages. No settings or data change.
 
 = 1.74.4 =
 A refused guardrail permission is now reported as a missing IAM permission, not as an invalid guardrail. No settings change.
