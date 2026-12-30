@@ -11,7 +11,7 @@ Proposed priorities, with acceptance gates rather than promised release dates.
 
 **Next quarter:** WP-01. First correct those in-plugin messages and their translations (open the model and send it one message), then observe first setup on a clean site. No new provider or channel breadth until a first grounded answer has been observed for someone else.
 
-**Candidate from the 2026-12-30 upstream review** (not yet verified, no date): WP-01: try the plugin's Bedrock provider and abilities inside the AI Workspace of the WordPress `ai` plugin 1.6.0 on a clean site, and record what works.
+**Order set 2026-12-30, from the user's side:** first, have three site owners reach a first answer from their own content (WP-01). WP-04 and WP-05 wait until then. The invitation is a public or direct message and needs the owner's approval before it is sent.
 
 ## User and outcome
 
