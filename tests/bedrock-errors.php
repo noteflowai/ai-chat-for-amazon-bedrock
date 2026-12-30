@@ -284,6 +284,22 @@ check_error(
 	'a non-JSON body is still classified'
 );
 
+// --- Credentials AWS does not accept ----------------------------------------
+
+foreach (
+	array(
+		'{"message":"The security token included in the request is invalid."}',
+		'{"message":"The security token included in the request is expired"}',
+		'{"message":"The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method."}',
+		'{"Message":"Authentication failed: Please make sure your API Key is valid."}',
+	) as $body
+) {
+	$result = AI_Chat_Bedrock_Bedrock_Errors::explain( 403, $body, 'amazon.nova-lite-v1:0', 'us-east-1', array( 'source' => 'options' ) );
+	check_error( 'bad_credentials' === $result['kind'], 'refused credentials are recognised: ' . $body . ' got ' . $result['kind'] );
+	check_error( false === stripos( $result['message'], 'policy' ) && false === stripos( $result['message'], 'playground' ), 'a wrong key is not answered with IAM or playground advice' );
+	check_error( false !== strpos( $result['message'], 'keys stored in the settings' ), 'the credentials that were refused are named' );
+}
+
 // --- Profile suggestion -----------------------------------------------------
 
 check_error( 'us.foo' === AI_Chat_Bedrock_Bedrock_Errors::suggest_profile_id( 'foo', 'us-west-2' ), 'a US region suggests the us prefix' );

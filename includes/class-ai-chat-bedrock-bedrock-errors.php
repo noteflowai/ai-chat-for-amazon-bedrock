@@ -164,6 +164,19 @@ class AI_Chat_Bedrock_Bedrock_Errors {
 			);
 		}
 
+		// AWS refused who is asking, before any permission or model was considered: a mistyped,
+		// revoked or expired key. These are 403s, and the advice for a 403 below is about IAM
+		// policies and the playground, neither of which can fix a wrong key.
+		if ( preg_match( '/security token included in the request is (invalid|expired)|request signature we calculated does not match|api key is valid/', $haystack ) ) {
+			return array(
+				'kind'    => 'bad_credentials',
+				'message' => AI_Chat_Bedrock_Translation::sentences(
+					__( 'AWS did not accept the credentials, so the request did not reach the model. Check that the access key, secret access key and session token, or the Amazon Bedrock API key, are complete, current and not revoked.', 'ai-chat-for-amazon-bedrock' ),
+					self::credential_note( $credentials )
+				),
+			);
+		}
+
 		if ( 403 === $status || 401 === $status ) {
 			return array(
 				'kind'    => 'forbidden',
