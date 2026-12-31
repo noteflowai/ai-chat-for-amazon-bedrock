@@ -133,6 +133,10 @@ check_site( array() === $products['results'] && 0 === $products['count'], 'Produ
 $GLOBALS['aicfab_options']['ai_chat_bedrock_site_abilities'] = false;
 check_site( false === AI_Chat_Bedrock_Site_Abilities::enabled(), 'Site abilities must be opt-in.' );
 
+// WordPress `ai` 1.6.0 admits an ability to its AI Workspace only when all three are declared.
+$source = preg_replace( '/\s+/', ' ', file_get_contents( __DIR__ . '/../includes/class-ai-chat-bedrock-site-abilities.php' ) );
+check_site( 4 === preg_match_all( "/'readonly' => true, 'destructive' => false, 'idempotent' => true, 'open_world' => false,/", $source ), 'The four local reads must say they read, destroy nothing and stay on the site.' );
+
 if ( $failures ) {
 	fwrite( STDERR, "FAILED\n- " . implode( "\n- ", $failures ) . "\n" );
 	exit( 1 );

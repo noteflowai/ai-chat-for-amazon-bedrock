@@ -72,8 +72,10 @@ class AI_Chat_Bedrock_Site_Abilities {
 				'meta'                => array(
 					// Read-only and repeatable, so a client may call it without asking first.
 					'annotations' => array(
-						'readonly'   => true,
-						'idempotent' => true,
+						'readonly'    => true,
+						'destructive' => false,
+						'idempotent'  => true,
+						'open_world'  => false,
 					),
 					'public'      => true,
 				),
@@ -102,8 +104,10 @@ class AI_Chat_Bedrock_Site_Abilities {
 				'meta'                => array(
 					// Read-only and repeatable, so a client may call it without asking first.
 					'annotations' => array(
-						'readonly'   => true,
-						'idempotent' => true,
+						'readonly'    => true,
+						'destructive' => false,
+						'idempotent'  => true,
+						'open_world'  => false,
 					),
 					'public'      => true,
 				),
@@ -173,8 +177,10 @@ class AI_Chat_Bedrock_Site_Abilities {
 				'meta'                => array(
 					// Read-only and repeatable, so a client may call it without asking first.
 					'annotations' => array(
-						'readonly'   => true,
-						'idempotent' => true,
+						'readonly'    => true,
+						'destructive' => false,
+						'idempotent'  => true,
+						'open_world'  => false,
 					),
 					'public'      => true,
 				),
@@ -207,8 +213,10 @@ class AI_Chat_Bedrock_Site_Abilities {
 					'meta'                => array(
 						// Read-only and repeatable, so a client may call it without asking first.
 						'annotations' => array(
-							'readonly'   => true,
-							'idempotent' => true,
+							'readonly'    => true,
+							'destructive' => false,
+							'idempotent'  => true,
+							'open_world'  => false,
 						),
 						'public'      => true,
 					),
