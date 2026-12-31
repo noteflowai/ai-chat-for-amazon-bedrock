@@ -3,6 +3,14 @@ Full changelog. The readme lists the latest releases only.
 
 == Changelog ==
 
+= 1.74.5 =
+* The built-in model list, used when the live list cannot be read, now offers Claude Sonnet 5.6 and Claude Opus 5.6.
+* The abilities that search content, read a post, suggest SEO metadata and read WooCommerce products now declare that they are read only and send the request nowhere, which the WordPress AI plugin's AI Workspace requires before it can use them. In AI plugin 1.6.0 that admission of third-party abilities is still off by default.
+* When AWS rejects an access key, the error now says the credentials were refused instead of saying to change the IAM policy.
+
+= 1.74.4 =
+* When AWS refuses the guardrail permission (bedrock:ApplyGuardrail), the error now names the refused action and the credentials used, instead of saying to check the guardrail ID and version. Attach the generated IAM policy from the Diagnostics screen. A wrong or missing guardrail still gets the guardrail advice.
+
 = 1.74.3 =
 * WeChat drafts can leave the "Read more" address empty, for a site its readers cannot open. With the setting on, no line in the article points back to the site, and an article too long for WeChat is refused before anything is uploaded instead of being cut. Off by default.
 * Tested up to WordPress 7.2.

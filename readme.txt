@@ -1,9 +1,9 @@
 === AI Chatbot, Agents & MCP for Amazon Bedrock ===
 Contributors: glay, glayguo
-Tags: ai chatbot, ai, connector, woocommerce, mcp
+Tags: ai chatbot, claude, connector, woocommerce, mcp
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.74.4
+Stable tag: 1.74.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -173,7 +173,7 @@ Yes, in the Live Preview on the plugin's WordPress.org page, which runs WordPres
 
 = Which Bedrock models are supported? =
 
-Claude, Amazon Nova and Titan, Meta Llama, Mistral, DeepSeek and the other chat models your Region offers, including Claude Sonnet 5, Claude Opus 5.5 and Claude Haiku 4.5; Stability AI models for images; Cohere Rerank 3.5 and Amazon Rerank 1.0 for reranking. The settings screen lists what your account offers, and a new installation starts on Amazon Nova Lite. [Regions, inference profiles and image models](https://github.com/noteflowai/ai-chat-for-amazon-bedrock/blob/main/docs/faq.md#which-bedrock-models-are-supported).
+Claude, Amazon Nova and Titan, Meta Llama, Mistral, DeepSeek and the other chat models your Region offers, including Claude Sonnet 5.6, Claude Opus 5.6 and Claude Haiku 4.5; Stability AI models for images; Cohere Rerank 3.5 and Amazon Rerank 1.0 for reranking. The settings screen lists what your account offers, and a new installation starts on Amazon Nova Lite. [Regions, inference profiles and image models](https://github.com/noteflowai/ai-chat-for-amazon-bedrock/blob/main/docs/faq.md#which-bedrock-models-are-supported).
 
 = What is an Amazon Bedrock API key, and should I use one? =
 
@@ -441,6 +441,11 @@ what a good answer says.
 
 == Changelog ==
 
+= 1.74.5 =
+* The built-in model list, used when the live list cannot be read, now offers Claude Sonnet 5.6 and Claude Opus 5.6.
+* The abilities that search content, read a post, suggest SEO metadata and read WooCommerce products now declare that they are read only and send the request nowhere, which the WordPress AI plugin's AI Workspace requires before it can use them. In AI plugin 1.6.0 that admission of third-party abilities is still off by default.
+* When AWS rejects an access key, the error now says the credentials were refused instead of saying to change the IAM policy.
+
 = 1.74.4 =
 * When AWS refuses the guardrail permission (bedrock:ApplyGuardrail), the error now names the refused action and the credentials used, instead of saying to check the guardrail ID and version. Attach the generated IAM policy from the Diagnostics screen. A wrong or missing guardrail still gets the guardrail advice.
 
@@ -473,15 +478,10 @@ what a good answer says.
 = 1.72.1 =
 * The official WordPress AI plugin now sees Amazon Bedrock as connected on sites that sign with an IAM role, access keys or a key in this plugin's settings. It looked only for a key stored on Settings > Connectors, so on those sites every AI plugin feature asked to connect a provider. Its image generation is offered once an image model is chosen, the choice that agrees to send prompts to the Stability models.
 
-= 1.72.0 =
-* Diagnostics and Site Health have an AI agents line: what is turned on for agents and tools (the site description, llms.txt with its address, the site content abilities, and the WordPress MCP server with how it is reached), which of them follow the public-content rule, and where to turn the rest on. A real llms.txt file at the site root, which AI tools get instead, is named as such.
-* Developers: AI_Chat_Bedrock_Ontology::agent_surface() returns these settings in one place, and Diagnostics reads them from it.
-* The Live Preview on WordPress.org shows llms.txt and the site description, and leaves out WordPress's sample post and page.
-
-= 1.71.1 =
-* A WeChat editorial review now binds what readers get, the exact article the writer would send with its title, excerpt, cover and image bytes, and no longer the plugin's code files. An update that changes nothing a reader sees keeps the review; one that changes the output still asks for a fresh review. Reviews recorded before this version need one fresh review.
-
 == Upgrade Notice ==
+
+= 1.74.5 =
+Claude Sonnet 5.6 and Opus 5.6 in the built-in model list, and a clearer message for a rejected access key. No settings change.
 
 = 1.74.4 =
 A refused guardrail permission is now reported as a missing IAM permission, not as an invalid guardrail. No settings change.
