@@ -13,6 +13,8 @@ Proposed priorities, with acceptance gates rather than promised release dates.
 
 **Order set 2026-12-30, from the user's side:** first, have three site owners reach a first answer from their own content (WP-01). WP-04 and WP-05 wait until then. The invitation is a public or direct message and needs the owner's approval before it is sent.
 
+**Current-model lane (owner, 2026-12-31):** when Bedrock ships a new Claude generation, check within a week that the built-in fallback list, the request parameters and the model picker handle it; record what was called live and what was not (WP-01). Next candidate from the same review: try the plugin's abilities inside the WordPress `ai` plugin's AI Workspace (1.6.0).
+
 ## User and outcome
 
 A WordPress operator offers a dependable Bedrock assistant that **answers from the site's permitted knowledge, shows supporting sources and helps identify unanswered reader needs**.
