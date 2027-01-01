@@ -7901,3 +7901,15 @@ msgstr "%1$s 前の次の実行でも下書きを作りませんでした: %2$s"
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:2470
 msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts."
 msgstr "指定日 (既定は今日、または明日、シンガポール日付) に WeChat 公式アカウント向けに選ばれた投稿と、その日の下書き記録 (あれば)。台帳を読むだけで、WeChat には接続しません。last_run も返します。最後の実行がいつ、どう終わったか (結果は draft、nothing、error。コードは WeChat またはプラグインのエラーコード、または下書きを作らなかった理由: disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed)、後の実行が先に進まなかった場合の later_skip、同じ実行が下書きを更新したが条件を満たす投稿がなかった場合の candidates です。投稿を公開する権限が必要です。"
+
+msgid "No site content or knowledge base is selected, so these settings supply no sources for answers."
+msgstr "サイトのコンテンツもナレッジベースも選択されていないため、現在の設定では回答の情報源は提供されません。"
+
+msgid "Open the Answer grounding settings"
+msgstr "「回答の根拠」設定を開く"
+
+msgid "Show sources is off, so no source list appears under answers."
+msgstr "「情報源を表示」がオフのため、回答の下に情報源の一覧は表示されません。"
+
+msgid "Sources can be listed under an answer when the question matches content that has a web page to link to."
+msgstr "質問がリンク先の Web ページを持つコンテンツに一致した場合、回答の下に情報源を一覧表示できます。"

@@ -3,7 +3,7 @@ Contributors: glay, glayguo
 Tags: ai chatbot, claude, connector, woocommerce, mcp
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.74.5
+Stable tag: 1.74.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -421,6 +421,10 @@ asked and answered badly. A proposal carries the question, never the expectation
 what a good answer says.
 
 
+= Why are there no sources under an answer? =
+
+Open the Test chat page in wp-admin and read the notice above the chat. It says whether no site content or knowledge base is selected, whether Show sources is off, or whether sources can be listed when a question matches content that has a web page. Its link opens the Answer grounding settings. Save, return to Test chat and ask again. The notice reads saved settings only; it does not check published content, indexing, credentials or model access.
+
 == Screenshots ==
 
 1. A grounded answer on the front end, citing the pages it used, with a timestamp, a copy action and a helpfulness control.
@@ -440,6 +444,9 @@ what a good answer says.
 15. Settings > Channels, one page per account: a WeChat Official Account answered from the site's pages, with whether WeChat reaches it, and featured posts sent to its draft box.
 
 == Changelog ==
+
+= 1.74.6 =
+* The Test chat page now says above the chat why answers may list no sources: no site content or knowledge base is selected, or Show sources is off. It links to the Answer grounding settings.
 
 = 1.74.5 =
 * The built-in model list, used when the live list cannot be read, now offers Claude Sonnet 5.6 and Claude Opus 5.6.
@@ -479,6 +486,9 @@ what a good answer says.
 * The official WordPress AI plugin now sees Amazon Bedrock as connected on sites that sign with an IAM role, access keys or a key in this plugin's settings. It looked only for a key stored on Settings > Connectors, so on those sites every AI plugin feature asked to connect a provider. Its image generation is offered once an image model is chosen, the choice that agrees to send prompts to the Stability models.
 
 == Upgrade Notice ==
+
+= 1.74.6 =
+The Test chat page says whether your settings let answers list sources. No settings change.
 
 = 1.74.5 =
 Claude Sonnet 5.6 and Opus 5.6 in the built-in model list, and a clearer message for a rejected access key. No settings change.

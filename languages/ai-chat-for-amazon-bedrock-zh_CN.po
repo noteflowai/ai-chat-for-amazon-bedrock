@@ -7890,3 +7890,15 @@ msgstr "%1$s前的后一次运行没有生成草稿：%2$s"
 #: includes/class-ai-chat-bedrock-wechat-drafts.php:2470
 msgid "The post picked for the WeChat Official Account on a day (today by default, or tomorrow, Singapore date) and that day's draft record, if any. Reads the ledger only; does not contact WeChat. Also returns last_run: when and how the last run ended (result draft, nothing or error, with a code: a WeChat or plugin error code, or why no draft was made: disabled, no_credentials, schedule_off, locked, no_pick, pick_post_missing, already_sent, shortfall, review_error, no_review_digest, review_changed), later_skip when a later run did not go on, and candidates when the same run updated a draft but no post qualified. Requires permission to publish posts."
 msgstr "某一天（默认今天，或明天，按新加坡日期）为微信公众号选定的文章，以及当天的草稿记录（如有）。只读取账本，不联系微信。还返回 last_run：最近一次运行何时、如何结束（结果为 draft、nothing 或 error，附代码：微信或插件的错误代码，或没有生成草稿的原因：disabled、no_credentials、schedule_off、locked、no_pick、pick_post_missing、already_sent、shortfall、review_error、no_review_digest、review_changed）、后一次运行没有继续时的 later_skip，以及同一次运行更新了草稿但没有文章符合条件时的 candidates。需要发布文章的权限。"
+
+msgid "No site content or knowledge base is selected, so these settings supply no sources for answers."
+msgstr "尚未选择任何站点内容或知识库，因此当前设置不会为回答提供来源。"
+
+msgid "Open the Answer grounding settings"
+msgstr "打开“回答依据”设置"
+
+msgid "Show sources is off, so no source list appears under answers."
+msgstr "“显示来源”已关闭，因此回答下方不会出现来源列表。"
+
+msgid "Sources can be listed under an answer when the question matches content that has a web page to link to."
+msgstr "当问题匹配到有网页可链接的内容时，回答下方可以列出来源。"
