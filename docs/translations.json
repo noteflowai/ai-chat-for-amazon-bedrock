@@ -1,0 +1,18 @@
+{
+	"No site content or knowledge base is selected, so these settings supply no sources for answers.": {
+		"zh_CN": "尚未选择任何站点内容或知识库，因此当前设置不会为回答提供来源。",
+		"ja": "サイトのコンテンツもナレッジベースも選択されていないため、現在の設定では回答の情報源は提供されません。"
+	},
+	"Show sources is off, so no source list appears under answers.": {
+		"zh_CN": "“显示来源”已关闭，因此回答下方不会出现来源列表。",
+		"ja": "「情報源を表示」がオフのため、回答の下に情報源の一覧は表示されません。"
+	},
+	"Sources can be listed under an answer when the question matches content that has a web page to link to.": {
+		"zh_CN": "当问题匹配到有网页可链接的内容时，回答下方可以列出来源。",
+		"ja": "質問がリンク先の Web ページを持つコンテンツに一致した場合、回答の下に情報源を一覧表示できます。"
+	},
+	"Open the Answer grounding settings": {
+		"zh_CN": "打开“回答依据”设置",
+		"ja": "「回答の根拠」設定を開く"
+	}
+}

@@ -7918,3 +7918,15 @@ msgstr ""
 msgctxt "block keyword"
 msgid "aws"
 msgstr ""
+
+msgid "No site content or knowledge base is selected, so these settings supply no sources for answers."
+msgstr ""
+
+msgid "Open the Answer grounding settings"
+msgstr ""
+
+msgid "Show sources is off, so no source list appears under answers."
+msgstr ""
+
+msgid "Sources can be listed under an answer when the question matches content that has a web page to link to."
+msgstr ""
