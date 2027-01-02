@@ -306,7 +306,7 @@ namespace {
 	);
 
 	aicfab_uu_case(
-		'no unknown line when there is nothing to report or in --by-model output',
+		'no unknown line when there is nothing to report; --by-model says it once',
 		static function () {
 			aicfab_uu_seed();
 			$out = aicfab_uu_run( array( 'days' => '7' ) );
@@ -354,7 +354,8 @@ namespace {
 				)
 			);
 			aicfab_uu_true( 1 === count( aicfab_uu_lines_with( $out, 'TABLE ' ) ), 'by-model table printed' );
-			aicfab_uu_assert_no_line( $out, 'by-model' );
+			$aicfab_uu_plural = 'Token usage unknown for 2 requests in this window. This is not recorded per model, so the token counts above are a lower bound.';
+			aicfab_uu_true( array( $aicfab_uu_plural ) === array_values( aicfab_uu_lines_with( $out, 'Token usage unknown' ) ), 'by-model: the unknown line is printed once' );
 		}
 	);
 
