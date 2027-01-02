@@ -243,7 +243,8 @@ class AI_Chat_Bedrock_CLI {
 	 * [--by-model]
 	 * : Break the totals down per model instead of per day. This mode leaves out the Time to
 	 * first text line and the Failed requests line, because latency and failures are not
-	 * recorded per model.
+	 * recorded per model. When the window includes requests with unknown token usage, one line
+	 * after the table says how many across all models, so the counts read as a lower bound.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -275,6 +276,11 @@ class AI_Chat_Bedrock_CLI {
 				return;
 			}
 			WP_CLI\Utils\format_items( 'table', $rows, array( 'model', 'requests', 'input_tokens', 'output_tokens' ) );
+			// Storage does not record which model the unknown requests used, so none is named.
+			$unknown = self::unknown_requests( AI_Chat_Bedrock_Usage::totals( $days ) );
+			if ( $unknown > 0 ) {
+				WP_CLI::log( sprintf( 'Token usage unknown for %s in this window. This is not recorded per model, so the token counts above are a lower bound.', 1 === $unknown ? '1 request' : $unknown . ' requests' ) );
+			}
 			return;
 		}
 
@@ -293,8 +299,7 @@ class AI_Chat_Bedrock_CLI {
 		WP_CLI::log( sprintf( 'Total: %d requests, %d input tokens, %d output tokens.', (int) $totals['requests'], (int) $totals['input_tokens'], (int) $totals['output_tokens'] ) );
 		// Only the unknown count is claimed. Days recorded before 1.74.1 were never classified, so
 		// no denominator is shown that would present them as measured.
-		$unknown = isset( $totals['usage_unknown_requests'] ) ? max( 0, (int) $totals['usage_unknown_requests'] ) : 0;
-		$unknown = min( $unknown, max( 0, (int) $totals['requests'] ) );
+		$unknown = self::unknown_requests( $totals );
 		if ( $unknown > 0 ) {
 			WP_CLI::log( sprintf( 'Token usage unknown for %s in this window: Bedrock did not report complete token counts for them, so the token totals above are a lower bound.', 1 === $unknown ? '1 request' : $unknown . ' requests' ) );
 		}
@@ -310,6 +315,17 @@ class AI_Chat_Bedrock_CLI {
 			WP_CLI::log( $failure_line );
 		}
 		WP_CLI::log( self::first_token_line( AI_Chat_Bedrock_Usage::first_token_summary( $window ), $window ) );
+	}
+
+	/**
+	 * Chat requests in a window whose token usage is unknown, never more than its requests.
+	 *
+	 * @param array $totals Result of AI_Chat_Bedrock_Usage::totals().
+	 * @return int
+	 */
+	private static function unknown_requests( $totals ) {
+		$unknown = isset( $totals['usage_unknown_requests'] ) ? max( 0, (int) $totals['usage_unknown_requests'] ) : 0;
+		return min( $unknown, max( 0, (int) $totals['requests'] ) );
 	}
 
 	/**
